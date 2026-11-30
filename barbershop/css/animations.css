@@ -106,6 +106,23 @@ html.motion-off.js .constellation__stars circle {
 html.motion-off .js .constellation__lines path,
 html.motion-off.js .constellation__lines path { stroke-dashoffset: 0 !important; }
 
+/* ---------- Idle bob (урок MotionSites) ----------
+   Декор живёт даже без скролла: ±6px по вертикали и ±2° по повороту,
+   длительность 3.2–5.2s и отрицательная задержка задаётся из extras.js
+   сид-рандомом — ни две детали не двигаются в ногу.
+   Важно: анимируем независимые свойства translate/rotate, а не transform,
+   чтобы не конфликтовать с центрированием и hover-эффектами.
+   Полоса и hero-контент не боббят (правило Blendy: «продукт не боббит»). */
+@keyframes bob {
+  from { translate: 0 -6px; rotate: -2deg; }
+  to   { translate: 0 6px;  rotate: 2deg; }
+}
+html.js:not(.motion-off) [data-bob] {
+  animation: bob var(--bob-dur, 4s) ease-in-out var(--bob-delay, 0s) infinite alternate;
+}
+/* prefers-reduced-motion сознательно НЕ учитываем (решение проекта):
+   управление анимациями — только кнопка ✦ / html.motion-off */
+
 /* ---------- Талон демо-бота: появляется с отскоком ---------- */
 @keyframes ticket-pop {
   from { opacity: 0; transform: translateY(26px) scale(0.94); }

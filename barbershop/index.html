@@ -41,9 +41,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/animations.css?v=7">
-  <link rel="stylesheet" href="css/responsive.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/animations.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
 
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
@@ -117,10 +117,12 @@
     <!-- HERO: canvas-искры от точки + фирменная полоса барбершоп-стайла -->
     <section class="hero" id="hero" aria-label="Барбершоп ОСТРИЁ">
       <canvas class="hero__canvas" id="starfield" aria-hidden="true"></canvas>
-      <div class="hero__vignette" aria-hidden="true"></div>
-      <div class="hero__pole" aria-hidden="true"></div>
+      <!-- Параллакс-иерархия (урок MotionSites): слои уходят с разной скоростью
+           — контент 0.40, виньетка 0.30, полоса 0.15, подсказка 0.55 -->
+      <div class="hero__vignette" data-speed="0.3" aria-hidden="true"></div>
+      <div class="hero__pole" data-speed="0.15" aria-hidden="true"></div>
 
-      <div class="hero__content">
+      <div class="hero__content" data-speed="0.4">
         <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>сегодня свободно 6 окон · запись за 15 секунд</p>
         <h1 class="hero__title" id="hero-title">
           <span class="hero__line"><span data-split>ОСТРЫЙ</span></span>
@@ -136,7 +138,7 @@
         </div>
       </div>
 
-      <div class="hero__hint" aria-hidden="true">
+      <div class="hero__hint" data-speed="0.55" aria-hidden="true">
         <span>листай — острее некуда</span>
         <span class="hero__hint-line"></span>
       </div>
@@ -171,7 +173,7 @@
 
       <ul class="programs__grid">
         <li class="card" data-tilt data-reveal>
-          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="18" cy="44" r="7"/><circle cx="18" cy="20" r="7"/>
               <path d="M23 26 L44 46 M23 38 L44 18"/>
@@ -184,7 +186,7 @@
           <span class="card__meta">60 мин · 1 800 ₽</span>
         </li>
         <li class="card" data-tilt data-reveal>
-          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 26 Q32 20 50 26"/>
               <path d="M16 32 Q32 27 48 32"/>
@@ -198,7 +200,7 @@
           <span class="card__meta">45 мин · 1 200 ₽</span>
         </li>
         <li class="card" data-tilt data-reveal>
-          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 48 L48 12"/>
               <path d="M18 54 L54 18"/>
@@ -211,7 +213,7 @@
           <span class="card__meta">90 мин · 2 600 ₽</span>
         </li>
         <li class="card" data-tilt data-reveal>
-          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 40 L40 10 L52 22 L22 52 Z"/>
               <path d="M10 40 L18 48"/>
@@ -259,25 +261,25 @@
       <div class="works__viewport" data-reveal>
         <ul class="works__track" tabindex="0" aria-label="Галерея работ, листается свайпом вбок">
           <li class="work" style="--w1:#332018; --w2:#151019;">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 14h16v12l-3 4v20a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V30l-3-4z M26 14v-6 M31 14v-6 M36 14v-6 M40 14v-6 M28 34h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M24 14h16v12l-3 4v20a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V30l-3-4z M26 14v-6 M31 14v-6 M36 14v-6 M40 14v-6 M28 34h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="work__num">01</span>
             <h3 class="work__name">Кроп-фейд</h3>
             <p class="work__meta">машинка + ножницы · 45 мин</p>
           </li>
           <li class="work" style="--w1:#3a241c; --w2:#171210;">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22h40v5H12z M16 27v12 M21 27v9 M26 27v13 M31 27v8 M36 27v13 M41 27v9 M46 27v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M12 22h40v5H12z M16 27v12 M21 27v9 M26 27v13 M31 27v8 M36 27v13 M41 27v9 M46 27v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="work__num">02</span>
             <h3 class="work__name">Тяжёлый топ</h3>
             <p class="work__meta">только ножницы · 40 мин</p>
           </li>
           <li class="work" style="--w1:#2c2016; --w2:#141110;">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 44L44 12l7 7-32 32z M12 44l-5 11 11-5 M40 16l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M12 44L44 12l7 7-32 32z M12 44l-5 11 11-5 M40 16l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="work__num">03</span>
             <h3 class="work__name">Борода по форме</h3>
             <p class="work__meta">опасная бритва · 30 мин</p>
           </li>
           <li class="work" style="--w1:#241a20; --w2:#131014;">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10h20v16H22z M18 26h28v8H18z M32 34v12 M23 46h18 M20 52h24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M22 10h20v16H22z M18 26h28v8H18z M32 34v12 M23 46h18 M20 52h24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="work__num">04</span>
             <h3 class="work__name">Королевское бритьё</h3>
             <p class="work__meta">полотенце + бритва · 60 мин</p>
@@ -425,11 +427,11 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/utils.js?v=7"></script>
-  <script defer src="js/animations.js?v=7"></script>
-  <script defer src="js/interactions.js?v=7"></script>
-  <script defer src="js/main.js?v=7"></script>
-  <script defer src="js/extras.js?v=7"></script>
+  <script defer src="js/utils.js?v=8"></script>
+  <script defer src="js/animations.js?v=8"></script>
+  <script defer src="js/interactions.js?v=8"></script>
+  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/extras.js?v=8"></script>
 
   <script>
     window.setTimeout(function () {

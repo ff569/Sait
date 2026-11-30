@@ -371,20 +371,29 @@
 
   /* ============================================================
      8. ПАРАЛЛАКС HERO — вручную на rAF: работает и с Lenis,
-     и с нативным скроллом, без ScrollTrigger
+     и с нативным скроллом, без ScrollTrigger.
+     Урок MotionSites: у слоёв задана ИЕРАРХИЯ СКОРОСТЕЙ через
+     data-speed (контент 0.40 / виньетка 0.30 / полоса 0.15 /
+     подсказка 0.55) — глубина читается, а не угадывается.
      ============================================================ */
   const initParallax = () => {
     if (reducedMotion) return;
+    const layers = Array.from(document.querySelectorAll('.hero [data-speed]'));
+    if (!layers.length) return;
     const content = document.querySelector('.hero__content');
-    if (!content) return;
 
     let lastY = -1;
     const update = () => {
       const y = window.scrollY;
-      if (y > window.innerHeight || y === lastY) return;
+      if (y > window.innerHeight * 1.2 || y === lastY) return;
       lastY = y;
-      content.style.transform = `translateY(${y * 0.35}px)`;
-      content.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.8)));
+      layers.forEach((el) => {
+        const speed = parseFloat(el.dataset.speed || '0');
+        el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+      });
+      if (content) {
+        content.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.8)));
+      }
     };
     window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   };

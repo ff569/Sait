@@ -6,6 +6,10 @@
    2. РАБОТЫ — горизонтальный scroll-snap + прогресс-бар прокрутки.
    3. ПОЛОСА — barber-pole крутится тем быстрее, чем быстрее листаешь.
    4. ДЕМО-БОТА — мини-виджет записи: барбер → время → анимированный талон.
+   5. BOB — idle-дрейф декоративных SVG (урок MotionSites: детерминированный
+      сид-рандом, фазы 3.2–5.2s, чтобы ни две детали не двигались в ногу).
+   6. MEASURED-MOTION — измеренная кривая t→c (таблица + smoothstep) вместо
+      безликого ease: медленный старт, рывок в середине, мягкая посадка.
 
    Правила движка соблюдены: каждый init в safe(), reducedMotion — из
    NOCTUA (localStorage), при motion-off интерактивы деградируют в контент.
@@ -17,6 +21,63 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const safe = (name, fn) => {
     try { fn(); } catch (e) { console.warn(`OSTRIYE: ${name}`, e); }
+  };
+
+  /* ------------------------------------------------------------
+     MEASURED-MOTION (урок MotionSites): кривая покрытия t→c.
+     Вместо стандартного ease — измеренная таблица: первые пол-времени
+     едва сдвигаемся, в середине рывок, в конце длинная мягкая посадка.
+     Между точками — smoothstep (3k² − 2k³).
+     ------------------------------------------------------------ */
+  const COVER = [
+    [0, 0], [0.031, 0.006], [0.134, 0.012], [0.206, 0.023], [0.278, 0.047],
+    [0.34, 0.07], [0.412, 0.105], [0.485, 0.158], [0.546, 0.246], [0.583, 0.55],
+    [0.62, 0.825], [0.69, 0.9], [0.79, 0.94], [0.85, 0.956], [0.93, 0.975], [1, 1],
+  ];
+  const smooth = (k) => k * k * (3 - 2 * k);
+  const measuredCover = (t) => {
+    const x = Math.min(Math.max(t, 0), 1);
+    for (let i = 1; i < COVER.length; i += 1) {
+      if (x <= COVER[i][0]) {
+        const [t0, c0] = COVER[i - 1];
+        const [t1, c1] = COVER[i];
+        const k = (x - t0) / Math.max(t1 - t0, 1e-6);
+        return c0 + (c1 - c0) * smooth(k);
+      }
+    }
+    return 1;
+  };
+  /* rAF-проигрыватель кривой: apply(el, c) получает прогресс 0..1 */
+  const playMeasured = (el, ms, apply, done) => {
+    const start = performance.now();
+    const step = (now) => {
+      const c = measuredCover((now - start) / ms);
+      apply(el, c);
+      if (c < 1) requestAnimationFrame(step);
+      else if (done) done();
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* ------------------------------------------------------------
+     5. BOB — idle-дрейф декора. Сид фиксированный: композиция
+     одинакова при каждой загрузке (детерминированный рандом).
+     Плюс свойства translate/rotate — они НЕ конфликтуют с
+     transform центрирования и hover-эффектов.
+     ------------------------------------------------------------ */
+  const initBob = () => {
+    if (N.reducedMotion) return;
+    const els = Array.from(document.querySelectorAll('[data-bob]'));
+    if (!els.length) return;
+    let seed = 20261130;
+    const rnd = () => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    els.forEach((el) => {
+      el.style.setProperty('--bob-dur', `${(3.2 + rnd() * 2).toFixed(2)}s`);
+      el.style.setProperty('--bob-delay', `${(-rnd() * 4).toFixed(2)}s`);
+    });
   };
 
   /* ------------------------------------------------------------
@@ -34,6 +95,15 @@
     const reveal = () => {
       card.classList.add('is-open');
       canvas.style.pointerEvents = 'none';
+      /* Вскрытие по measured-кривой: промокод не «прыгает», а мягко
+         вырастает — медленный старт, рывок, посадка */
+      const code = $('.blade__code', card);
+      if (code && !N.reducedMotion) {
+        playMeasured(code, 650, (el, c) => {
+          el.style.opacity = String(c);
+          el.style.transform = `scale(${(0.9 + c * 0.1).toFixed(4)})`;
+        });
+      }
     };
 
     if (N.reducedMotion || !('IntersectionObserver' in window)) {
@@ -240,6 +310,18 @@
       drawQr();
       stepTime.hidden = true;
       ticket.hidden = false;
+      /* Талон выезжает по measured-кривой (замена CSS ticket-pop):
+         поднимается 16px и доращивает масштаб к 1 — с тем же
+         ритмом «медленно-рывок-посадка», что и весь кейс */
+      if (N.reducedMotion) {
+        ticket.style.opacity = '1';
+        ticket.style.transform = 'none';
+      } else {
+        playMeasured(ticket, 780, (el, c) => {
+          el.style.opacity = String(c);
+          el.style.transform = `translateY(${((1 - c) * 16).toFixed(1)}px) scale(${(0.955 + c * 0.045).toFixed(4)})`;
+        });
+      }
     });
 
     $('.chip--again', root).addEventListener('click', () => {
@@ -256,6 +338,7 @@
     safe('works', initWorks);
     safe('pole', initPole);
     safe('demobot', initDemoBot);
+    safe('bob', initBob);
   };
 
   if (document.readyState === 'loading') {

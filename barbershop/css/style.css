@@ -297,7 +297,9 @@ em { font-style: normal; color: var(--red); }
 
 /* Фирменная полоса: barber-pole из красного и костяного, лента бежит вверх */
 .hero__pole {
-  position: absolute; top: 0; bottom: 0; right: clamp(8px, 2vw, 28px);
+  /* top: -140px — запас под параллакс (data-speed 0.15): при листании
+     до ~900px полоса уезжает вниз максимум на 135px и не оголяет верх */
+  position: absolute; top: -140px; bottom: 0; right: clamp(8px, 2vw, 28px);
   width: clamp(12px, 2.4vw, 26px);
   background: repeating-linear-gradient(
     -45deg,
@@ -700,7 +702,8 @@ section { padding-inline: var(--gutter); }
   padding: 1.8rem 1.2rem;
   border: 1px dashed var(--red);
   border-radius: var(--radius);
-  animation: ticket-pop 0.7s var(--ease-out);
+  /* Появление ведёт measured-кривая из extras.js — CSS-поп убран,
+     чтобы не было двойной анимации */
 }
 .demo__qr { width: 96px; height: 96px; fill: var(--paper); shape-rendering: crispEdges; }
 .demo__who { font-family: var(--font-display); font-size: 1.15rem; margin-top: 0.6rem; }
