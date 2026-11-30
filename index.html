@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070e">
+
+  <!-- ============================================================
+       NOCTUA — горная обсерватория ночного неба.
+       Демо-лендинг. Стек: vanilla JS + GSAP + ScrollTrigger + Lenis.
+       Решение: один экран = один смысл. Тьма — не фон, а герой.
+       ============================================================ -->
+
+  <title>NOCTUA — обсерватория ночного неба</title>
+  <meta name="description" content="Горная обсерватория NOCTUA: 2240 м над уровнем моря, 214 ночей безоблачного неба в году. Экскурсии с телескопом 600 мм, купол-резиденция, астрофотография.">
+  <meta name="keywords" content="обсерватория, звёзды, астрофотография, телескоп, ночное небо">
+  <meta name="author" content="NOCTUA">
+
+  <!-- Open Graph / соцсети -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOCTUA — смотри в темноту">
+  <meta property="og:description" content="Обсерватория на высоте 2240 м. 214 ночей безоблачного неба в году. Телескоп 600 мм, стеклянные купола, тишина.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="NOCTUA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOCTUA — смотри в темноту">
+  <meta name="twitter:description" content="Горная обсерватория. 2240 м. 214 ясных ночей. Телескоп 600 мм.">
+
+  <!-- Favicon: SVG — вес 0, масштабируется, генеративная «звезда» -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Шрифты: Unbounded (дисплей, кириллица ✓) + Manrope (текст) + JetBrains Mono (лейблы) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Прелоадер: счётчик % + строка «настройки оптики», шторка уезжает вверх -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="preloader__letter">N</span><span class="preloader__letter">O</span><span class="preloader__letter">C</span><span class="preloader__letter">T</span><span class="preloader__letter">U</span><span class="preloader__letter">A</span>
+      </div>
+      <div class="preloader__meta">
+        <span class="preloader__status" id="preloader-status">настраиваем оптику…</span>
+        <span class="preloader__count" id="preloader-count">000</span>
+      </div>
+      <div class="preloader__bar"><span id="preloader-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- Кастомный курсор: точка + инерционное кольцо (только desktop, pointer:fine) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Зерно поверх всего: SVG-turbulence в data-uri, дешёвый и без картинок -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Шапка: скрывается при скролле вниз, возвращается вверх -->
+  <header class="header" id="header">
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__logo" href="#hero" data-anchor>
+        <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="currentColor"/>
+        </svg>
+        NOCTUA
+      </a>
+      <ul class="header__links">
+        <li><a href="#manifest" data-anchor>Манифест</a></li>
+        <li><a href="#programs" data-anchor>Программы</a></li>
+        <li><a href="#constellation" data-anchor>Созвездие</a></li>
+        <li><a href="#numbers" data-anchor>Цифры</a></li>
+      </ul>
+      <a class="btn btn--small header__cta" href="#book" data-anchor data-magnetic>
+        <span>Ночь</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню: полноэкранный оверлей, ссылки появляются каскадом -->
+  <div class="menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <ul class="menu__list">
+        <li><a href="#manifest" data-anchor><span class="menu__num">01</span>Манифест</a></li>
+        <li><a href="#programs" data-anchor><span class="menu__num">02</span>Программы</a></li>
+        <li><a href="#constellation" data-anchor><span class="menu__num">03</span>Созвездие</a></li>
+        <li><a href="#numbers" data-anchor><span class="menu__num">04</span>Цифры</a></li>
+        <li><a href="#book" data-anchor><span class="menu__num">05</span>Ночь</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">2240 м над уровнем моря · перевал Кок-Бел</p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO: генеративный звёздный canvas + split-text заголовок -->
+    <section class="hero" id="hero" aria-label="NOCTUA — горная обсерватория">
+      <canvas class="hero__canvas" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>перевал Кок-Бел · 2240 м · сейчас видно 3 412 звёзд</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span data-split>СМОТРИ</span></span>
+          <span class="hero__line hero__line--indent"><span data-split>В&nbsp;ТЕМНОТУ</span></span>
+        </h1>
+        <p class="hero__sub" id="hero-sub">Обсерватория, где небо ближе, чем ты думаешь.<br>214 ночей безоблачной тишины в году.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--big" href="#book" data-anchor data-magnetic>
+            <span>Забронировать ночь</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link-plain" href="#manifest" data-anchor>Что это за место →</a>
+        </div>
+      </div>
+
+      <div class="hero__hint" aria-hidden="true">
+        <span>листай — небо глубже, чем кажется</span>
+        <span class="hero__hint-line"></span>
+      </div>
+    </section>
+
+    <!-- Бегущая строка: чистый CSS, дубликат скрыт от скринридеров -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__chunk">ночь · звёзды · тишина · телескоп 600 мм · метеоры · млечный путь ·&nbsp;</span>
+        <span class="marquee__chunk">ночь · звёзды · тишина · телескоп 600 мм · метеоры · млечный путь ·&nbsp;</span>
+        <span class="marquee__chunk">ночь · звёзды · тишина · телескоп 600 мм · метеоры · млечный путь ·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- МАНИФЕСТ: крупный текст, слова проявляются каскадом при скролле -->
+    <section class="manifest" id="manifest" aria-labelledby="manifest-title">
+      <div class="section-head">
+        <span class="section-head__num">01</span>
+        <h2 class="section-head__title" id="manifest-title" data-split-reveal>Манифест</h2>
+      </div>
+      <p class="manifest__text" id="manifest-text">
+        Днём здесь ничего нет. Ночью — всё. Мы построили дом на краю света,
+        чтобы вернуть людям то, что забрали города: небо, в котором видно
+        <em>три тысячи&nbsp;звёзд</em>, а не три. Свет — враг. Тьма — материал.
+      </p>
+    </section>
+
+    <!-- ПРОГРАММЫ: 4 карточки, hover-подсветка, наклон за курсором -->
+    <section class="programs" id="programs" aria-labelledby="programs-title">
+      <div class="section-head">
+        <span class="section-head__num">02</span>
+        <h2 class="section-head__title" data-split-reveal>Программы ночи</h2>
+        <p class="section-head__note">каждую — с гидом и горячим чаем из можжевельника</p>
+      </div>
+
+      <ul class="programs__grid">
+        <li class="card" data-tilt>
+          <span class="card__index">01</span>
+          <h3 class="card__title">Глубина</h3>
+          <p class="card__text">90 минут у телескопа 600 мм. Сатурн так близко, что видно тень колец.</p>
+          <span class="card__meta">90 мин · 1–6 человек</span>
+        </li>
+        <li class="card" data-tilt>
+          <span class="card__index">02</span>
+          <h3 class="card__title">Купол</h3>
+          <p class="card__text">Ночь в стеклянной резиденции. Потолок — Млечный Путь, будильник — рассвет.</p>
+          <span class="card__meta">1 ночь · завтрак включён</span>
+        </li>
+        <li class="card" data-tilt>
+          <span class="card__index">03</span>
+          <h3 class="card__title">Экспозиция</h3>
+          <p class="card__text">Астрофотография с гайдом. Увезёте кадр, который не отличить от Хаббла.</p>
+          <span class="card__meta">3 часа · своя или наша камера</span>
+        </li>
+        <li class="card" data-tilt>
+          <span class="card__index">04</span>
+          <h3 class="card__title">Лекция под небом</h3>
+          <p class="card__text">Лазерная указка, шезлонги, астроном-рассказчик. Никаких слайдов — только небо.</p>
+          <span class="card__meta">60 мин · до 20 человек</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- СОЗВЕЗДИЕ: SVG-карта, линии прорисовываются скроллом (scrub) -->
+    <section class="constellation" id="constellation" aria-labelledby="constellation-title">
+      <div class="section-head">
+        <span class="section-head__num">03</span>
+        <h2 class="section-head__title" data-split-reveal>Созвездие Noctua</h2>
+        <p class="section-head__note">прокрути — и мы соединим звёзды</p>
+      </div>
+
+      <div class="constellation__stage" id="constellation-stage">
+        <svg class="constellation__svg" viewBox="0 0 1000 560" role="img" aria-label="Схема созвездия Noctua — десять звёзд, соединённых линиями в силуэт ночной совы">
+          <!-- Линии созвездия: dashoffset анимируется ScrollTrigger'ом -->
+          <g class="constellation__lines" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M120 400 L240 300"/>
+            <path d="M240 300 L380 340"/>
+            <path d="M380 340 L520 250"/>
+            <path d="M520 250 L660 290"/>
+            <path d="M660 290 L800 180"/>
+            <path d="M520 250 L560 120"/>
+            <path d="M560 120 L700 90"/>
+            <path d="M380 340 L300 480"/>
+            <path d="M660 290 L760 440"/>
+          </g>
+          <!-- Звёзды -->
+          <g class="constellation__stars">
+            <circle cx="120" cy="400" r="5"/><circle cx="240" cy="300" r="7"/>
+            <circle cx="380" cy="340" r="6"/><circle cx="520" cy="250" r="9"/>
+            <circle cx="660" cy="290" r="6"/><circle cx="800" cy="180" r="7"/>
+            <circle cx="560" cy="120" r="5"/><circle cx="700" cy="90" r="6"/>
+            <circle cx="300" cy="480" r="5"/><circle cx="760" cy="440" r="5"/>
+          </g>
+          <!-- Подпись главной звезды -->
+          <text class="constellation__label" x="540" y="225">α Noctuae · «Смотрящая»</text>
+        </svg>
+        <p class="constellation__caption" id="constellation-caption">
+          Наш талисман. Древние пастухи говорили: сова в небе — к ясной ночи.
+          Мы проверили — они были правы 214 раз в год.
+        </p>
+      </div>
+    </section>
+
+    <!-- ЦИФРЫ: счётчики срабатывают один раз при входе в вьюпорт -->
+    <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="section-head">
+        <span class="section-head__num">04</span>
+        <h2 class="section-head__title" data-split-reveal>Цифры, которые видно с Земли</h2>
+      </div>
+      <dl class="numbers__grid">
+        <div class="number">
+          <dt class="number__label">метров над морем</dt>
+          <dd class="number__value"><span data-count="2240">0</span></dd>
+        </div>
+        <div class="number">
+          <dt class="number__label">ясных ночей в год</dt>
+          <dd class="number__value"><span data-count="214">0</span></dd>
+        </div>
+        <div class="number">
+          <dt class="number__label">мм — апертура телескопа</dt>
+          <dd class="number__value"><span data-count="600">0</span></dd>
+        </div>
+        <div class="number">
+          <dt class="number__label">звёзд видно глазом</dt>
+          <dd class="number__value"><span data-count="3412">0</span></dd>
+        </div>
+      </dl>
+      <blockquote class="numbers__quote" id="numbers-quote">
+        <p>«Половина смысла путешествий — вернуться и молчать о них неделю».</p>
+        <cite>— гость купола №3, февраль</cite>
+      </blockquote>
+    </section>
+
+    <!-- CTA: финальный экран с магнитной кнопкой -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <h2 class="book__title" id="book-title">
+        <span data-split>ГОРОДАМ — СВЕТ.</span><br>
+        <span data-split>ТЕБЕ — ЗВЁЗДЫ.</span>
+      </h2>
+      <p class="book__sub">Сезон 2025 открыт. Ближайшее полнолуние — не помеха, а повод.</p>
+      <a class="btn btn--big btn--solid" href="mailto:night@noctua.example" data-magnetic>
+        <span>night@noctua.example</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="book__note">от 6 000 ₽ за человека · отмена бесплатно за 48 часов</p>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" aria-label="Подвал сайта">
+      <div class="footer__row">
+        <p class="footer__brand">NOCTUA</p>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#manifest" data-anchor>Манифест</a>
+          <a href="#programs" data-anchor>Программы</a>
+          <a href="#book" data-anchor>Ночь</a>
+        </nav>
+        <p class="footer__meta">перевал Кок-Бел · 2240 м · виден из космоса</p>
+      </div>
+      <p class="footer__legal">© 2025 NOCTUA. Тьма принадлежит всем. · Демо-лендинг, всё вымышлено.</p>
+    </footer>
+
+  </main>
+
+  <!-- GSAP + ScrollTrigger + Lenis через CDN, defer — не блокируют первую отрисовку -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* ============================================================
+   NOCTUA — animations.css
+   Keyframes, transition-утилиты, reduced-motion.
+   Тяжёлые состояния (translate/scale до reveal) ставит GSAP,
+   здесь живут только чисто CSS-анимации.
+   ============================================================ */
+
+/* ---------- Reveal-утилиты для элементов без GSAP (fallback) ---------- */
+/* GSAP скрывает/показывает сам; эти классы — страховка и микродвижения */
+
+.fade-in { animation: fade-in 0.8s var(--ease-out) both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.rise-in { animation: rise-in 0.9s var(--ease-out) both; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Hero: hint-стрелка ---------- */
+@keyframes hint-drift {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+}
+.hero__hint-line { animation: hint-drift 2.4s var(--ease-out) infinite; }
+
+/* ---------- Карточки: подъём на hover ---------- */
+.card { transition: transform 0.5s var(--ease-out), background 0.4s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-6px); }
+}
+
+/* ---------- Цифры: мягкое появление блока ---------- */
+.number { animation: none; }
+.number.is-visible { animation: rise-in 0.8s var(--ease-out) both; }
+
+/* ---------- Мигание «живой» точки (дублируется для читаемости) ---------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.hero__pulse { animation: pulse 2.2s ease-in-out infinite, blink 2.2s ease-in-out infinite; }
+
+/* ---------- Стрелки кнопок: аккуратный сдвиг ---------- */
+.btn--solid:hover svg { transform: translateX(6px); }
+
+/* ---------- Прелоадер: после ухода шторки элемент полностью выводится из потока ---------- */
+.preloader.is-done { display: none; }
+
+/* ---------- Доступность: полный покой по запросу системы ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { animation: none; }
+  .marquee__track { animation: none; }
+  .hero__hint-line { animation: none; }
+  .hero__pulse { animation: pulse 2.2s ease-in-out infinite; } /* оставляем только свечение без blink */
+}
