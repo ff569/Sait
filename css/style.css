@@ -373,6 +373,14 @@ section { padding-inline: var(--gutter); }
   transition: background 0.4s var(--ease-out);
   will-change: transform;
 }
+.card__art {
+  width: 56px; height: 56px;
+  color: var(--amber);
+  opacity: 0.9;
+  margin-bottom: 0.5rem;
+  transition: transform 0.5s var(--ease-out), opacity 0.4s;
+}
+.card:hover .card__art { transform: scale(1.08) rotate(-3deg); opacity: 1; }
 /* Свечение следует за курсором через CSS-переменные, которые ставит JS */
 .card::before {
   content: ""; position: absolute; inset: 0;

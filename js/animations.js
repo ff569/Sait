@@ -6,7 +6,16 @@
 
 (() => {
   const { reducedMotion, isTouch, rand, onVisible } = window.NOCTUA;
-  if (!window.gsap) return;
+
+  /* Если GSAP не догрузился (медленный CDN, блокировка провайдером) —
+     сайт обязан остаться рабочим: убираем прелоадер без анимаций. */
+  if (!window.gsap || !window.ScrollTrigger) {
+    document.getElementById('preloader')?.classList.add('is-done');
+    document.body.classList.remove('is-locked');
+    window.NOCTUA_READY = true;
+    return;
+  }
+
   gsap.registerPlugin(ScrollTrigger);
 
   /* ============================================================
@@ -147,9 +156,12 @@
      ============================================================ */
   const preloader = () => {
     const el = document.getElementById('preloader');
-    if (!el) return Promise.resolve();
+    if (!el) { window.NOCTUA_READY = true; return Promise.resolve(); }
 
     document.body.classList.add('is-locked');
+    // Флаг для страховочного таймера в index.html: ставим заранее,
+    // потому что страховой таймер стартует раньше deferred-скриптов
+    window.NOCTUA_READY = true;
 
     const count = document.getElementById('preloader-count');
     const bar = document.getElementById('preloader-bar');
@@ -365,15 +377,18 @@
     });
   };
 
-  /* ---------- Точка входа модуля: вызывается из main.js после прелоадера ---------- */
+  /* ---------- Точка входа модуля: вызывается из main.js после прелоадера ----------
+     Каждый блок в своём try/catch: ошибка в одной анимации
+     не должна убивать остальные секции. */
   window.NOCTUA.initAnimations = async () => {
-    initStarfield();
+    const safe = (name, fn) => { try { fn(); } catch (e) { console.warn('NOCTUA:', name, e); } };
+    safe('starfield', initStarfield);
     await preloader();
-    heroIntro();
-    scrollReveals();
-    constellationDraw();
-    parallax();
-    counters();
+    safe('heroIntro', heroIntro);
+    safe('scrollReveals', scrollReveals);
+    safe('constellation', constellationDraw);
+    safe('parallax', parallax);
+    safe('counters', counters);
     ScrollTrigger.refresh();
   };
 })();

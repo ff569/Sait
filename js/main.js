@@ -123,18 +123,27 @@
   /* ============================================================
      5. СТАРТ: ждём загрузку шрифтов, чтобы сплиттинг заголовков
      не «прыгнул» после подмены шрифта, затем анимации.
+     Каждый инициализатор изолирован: сбой одного не рушит сайт.
      ============================================================ */
+  const forceShowContent = () => {
+    document.getElementById('preloader')?.classList.add('is-done');
+    document.body.classList.remove('is-locked');
+  };
+
   const boot = async () => {
-    initSmoothScroll();
-    initHeader();
-    initMenu();
-    initAnchors();
+    try { initSmoothScroll(); } catch (e) { console.warn('NOCTUA: scroll', e); }
+    try { initHeader(); } catch (e) { console.warn('NOCTUA: header', e); }
+    try { initMenu(); } catch (e) { console.warn('NOCTUA: menu', e); }
+    try { initAnchors(); } catch (e) { console.warn('NOCTUA: anchors', e); }
     window.NOCTUA.closeMenu = closeMenu;
 
     try { await document.fonts.ready; } catch (_) { /* шрифты не критичны */ }
 
-    window.NOCTUA.initInteractions();
-    await window.NOCTUA.initAnimations();
+    try { window.NOCTUA.initInteractions(); } catch (e) { console.warn('NOCTUA: interactions', e); }
+    try { await window.NOCTUA.initAnimations(); } catch (e) {
+      console.warn('NOCTUA: animations', e);
+      forceShowContent();
+    }
 
     // Пересчёт триггеров после полной загрузки (картинок нет, но layout может догрузиться)
     window.addEventListener('load', () => ScrollTrigger.refresh());

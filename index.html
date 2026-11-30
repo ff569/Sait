@@ -37,6 +37,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Без JS прелоадер не имеет права закрывать контент -->
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -164,24 +167,63 @@
 
       <ul class="programs__grid">
         <li class="card" data-tilt>
+          <!-- Иллюстрации рисованы от руки (SVG line-art), никакого стока -->
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 44 L30 22 L38 30 L16 52 Z"/>
+              <path d="M30 22 L24 16 L28 12 L34 18"/>
+              <path d="M38 30 L46 26 L52 32 L44 38"/>
+              <path d="M10 52 L54 52"/>
+              <circle cx="52" cy="14" r="1.5"/>
+              <path d="M52 8 L52 10 M52 18 L52 20 M46 14 L48 14 M56 14 L58 14"/>
+            </g>
+          </svg>
           <span class="card__index">01</span>
           <h3 class="card__title">Глубина</h3>
           <p class="card__text">90 минут у телескопа 600 мм. Сатурн так близко, что видно тень колец.</p>
           <span class="card__meta">90 мин · 1–6 человек</span>
         </li>
         <li class="card" data-tilt>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 52 A24 24 0 0 1 56 52 Z"/>
+              <path d="M20 52 A12 12 0 0 1 44 52"/>
+              <circle cx="32" cy="34" r="3"/>
+              <path d="M32 20 L32 14"/>
+              <circle cx="14" cy="10" r="1.2"/><circle cx="54" cy="16" r="1.2"/><circle cx="46" cy="6" r="1"/>
+            </g>
+          </svg>
           <span class="card__index">02</span>
           <h3 class="card__title">Купол</h3>
           <p class="card__text">Ночь в стеклянной резиденции. Потолок — Млечный Путь, будильник — рассвет.</p>
           <span class="card__meta">1 ночь · завтрак включён</span>
         </li>
         <li class="card" data-tilt>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="20" width="48" height="32" rx="5"/>
+              <path d="M24 20 L28 13 L36 13 L40 20"/>
+              <circle cx="32" cy="36" r="10"/>
+              <circle cx="32" cy="36" r="5"/>
+              <circle cx="14" cy="28" r="1.5"/>
+              <path d="M50 8 L53 14 M56 6 L58 10"/>
+            </g>
+          </svg>
           <span class="card__index">03</span>
           <h3 class="card__title">Экспозиция</h3>
           <p class="card__text">Астрофотография с гайдом. Увезёте кадр, который не отличить от Хаббла.</p>
           <span class="card__meta">3 часа · своя или наша камера</span>
         </li>
         <li class="card" data-tilt>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 54 L50 10"/>
+              <path d="M10 54 L46 48"/>
+              <circle cx="52" cy="8" r="3"/>
+              <circle cx="16" cy="18" r="1.2"/><circle cx="56" cy="30" r="1.2"/><circle cx="40" cy="20" r="1"/><circle cx="12" cy="34" r="1"/>
+              <path d="M24 24 L40 40"/>
+            </g>
+          </svg>
           <span class="card__index">04</span>
           <h3 class="card__title">Лекция под небом</h3>
           <p class="card__text">Лазерная указка, шезлонги, астроном-рассказчик. Никаких слайдов — только небо.</p>
@@ -298,5 +340,18 @@
   <script defer src="js/animations.js"></script>
   <script defer src="js/interactions.js"></script>
   <script defer src="js/main.js"></script>
+
+  <!-- Страховка от «мёртвого экрана»: если CDN не догрузился или анимации упали
+       с ошибкой — прелоадер убирается принудительно, контент и кнопки остаются
+       доступны. Флаг NOCTUA_READY ставит сам прелоадер, когда он отработал. -->
+  <script>
+    window.setTimeout(function () {
+      var pre = document.getElementById('preloader');
+      if (pre && !window.NOCTUA_READY) {
+        pre.classList.add('is-done');
+        document.body.classList.remove('is-locked');
+      }
+    }, 6000);
+  </script>
 </body>
 </html>
