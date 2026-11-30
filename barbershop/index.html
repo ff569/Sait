@@ -41,9 +41,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/animations.css?v=6">
-  <link rel="stylesheet" href="css/responsive.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/animations.css?v=7">
+  <link rel="stylesheet" href="css/responsive.css?v=7">
 
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
@@ -82,6 +82,8 @@
       <ul class="header__links">
         <li><a href="#why" data-anchor>Почему мы</a></li>
         <li><a href="#services" data-anchor>Услуги</a></li>
+        <li><a href="#works" data-anchor>Работы</a></li>
+        <li><a href="#demo" data-anchor>Демо бота</a></li>
         <li><a href="#visit" data-anchor>Как проходит</a></li>
         <li><a href="#numbers" data-anchor>Цифры</a></li>
       </ul>
@@ -99,9 +101,12 @@
       <ul class="menu__list">
         <li><a href="#why" data-anchor><span class="menu__num">01</span>Почему мы</a></li>
         <li><a href="#services" data-anchor><span class="menu__num">02</span>Услуги</a></li>
-        <li><a href="#visit" data-anchor><span class="menu__num">03</span>Как проходит</a></li>
-        <li><a href="#numbers" data-anchor><span class="menu__num">04</span>Цифры</a></li>
-        <li><a href="#book" data-anchor><span class="menu__num">05</span>Запись</a></li>
+        <li><a href="#blade" data-anchor><span class="menu__num">03</span>Секрет</a></li>
+        <li><a href="#works" data-anchor><span class="menu__num">04</span>Работы</a></li>
+        <li><a href="#visit" data-anchor><span class="menu__num">05</span>Как проходит</a></li>
+        <li><a href="#numbers" data-anchor><span class="menu__num">06</span>Цифры</a></li>
+        <li><a href="#demo" data-anchor><span class="menu__num">07</span>Демо бота</a></li>
+        <li><a href="#book" data-anchor><span class="menu__num">08</span>Запись</a></li>
       </ul>
     </nav>
     <p class="menu__foot">ежедневно 10:00–22:00 · без выходных</p>
@@ -221,10 +226,71 @@
       </ul>
     </section>
 
+
+    <!-- ЛЕЗВИЕ: scratch-off — счищаешь фольгу пальцем, забираешь скидку.
+         Уникальный интерактив кейса: тактильная механика «как лезвием по пене». -->
+    <section class="blade" id="blade" aria-labelledby="blade-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">03</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="blade-title">Секрет под фольгой</h2>
+        <p class="section-head__note">проведи пальцем, как лезвием по пене</p>
+      </div>
+      <div class="blade__card" data-reveal>
+        <div class="blade__prize">
+          <p class="blade__kicker">−15% на первый визит</p>
+          <p class="blade__text">Под фольгой был код. Назови его боту — скидка уже ждёт.</p>
+          <p class="blade__code" aria-label="Промокод ОСТРИЁ минус 15">ОСТРИЁ&middot;15</p>
+          <a class="btn btn--solid" href="https://vk.me/utopia_demo" target="_blank" rel="noopener" data-magnetic>
+            <span>Забрать в боте</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <canvas class="blade__foil" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- РАБОТЫ: горизонтальная галерея на нативном scroll-snap — свайп вбок, ноль JS-зависимостей -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">04</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="works-title">Свежие работы</h2>
+        <p class="section-head__note">листай вбок — стрижки этой недели</p>
+      </div>
+      <div class="works__viewport" data-reveal>
+        <ul class="works__track" tabindex="0" aria-label="Галерея работ, листается свайпом вбок">
+          <li class="work" style="--w1:#332018; --w2:#151019;">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 14h16v12l-3 4v20a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V30l-3-4z M26 14v-6 M31 14v-6 M36 14v-6 M40 14v-6 M28 34h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">01</span>
+            <h3 class="work__name">Кроп-фейд</h3>
+            <p class="work__meta">машинка + ножницы · 45 мин</p>
+          </li>
+          <li class="work" style="--w1:#3a241c; --w2:#171210;">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22h40v5H12z M16 27v12 M21 27v9 M26 27v13 M31 27v8 M36 27v13 M41 27v9 M46 27v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">02</span>
+            <h3 class="work__name">Тяжёлый топ</h3>
+            <p class="work__meta">только ножницы · 40 мин</p>
+          </li>
+          <li class="work" style="--w1:#2c2016; --w2:#141110;">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 44L44 12l7 7-32 32z M12 44l-5 11 11-5 M40 16l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">03</span>
+            <h3 class="work__name">Борода по форме</h3>
+            <p class="work__meta">опасная бритва · 30 мин</p>
+          </li>
+          <li class="work" style="--w1:#241a20; --w2:#131014;">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10h20v16H22z M18 26h28v8H18z M32 34v12 M23 46h18 M20 52h24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">04</span>
+            <h3 class="work__name">Королевское бритьё</h3>
+            <p class="work__meta">полотенце + бритва · 60 мин</p>
+          </li>
+        </ul>
+        <div class="works__bar" aria-hidden="true"><span class="works__fill"></span></div>
+      </div>
+    </section>
+
     <!-- КАРТА ВИЗИТА: маршрут прорисовывается при входе в экран -->
     <section class="constellation" id="visit" aria-labelledby="visit-title">
       <div class="section-head" data-reveal>
-        <span class="section-head__num">03</span>
+        <span class="section-head__num">05</span>
         <h2 class="section-head__title" data-reveal data-split-chars>Как проходит визит</h2>
         <p class="section-head__note">четыре шага — и никакого ожидания в очереди</p>
       </div>
@@ -258,7 +324,7 @@
 
     <section class="numbers" id="numbers" aria-labelledby="numbers-title">
       <div class="section-head" data-reveal>
-        <span class="section-head__num">04</span>
+        <span class="section-head__num">06</span>
         <h2 class="section-head__title" data-reveal data-split-chars>Цифры без прикрас</h2>
       </div>
       <dl class="numbers__grid">
@@ -283,6 +349,43 @@
         <p>«Раньше ехал к своему мастеру через весь город. Теперь мой мастер — в двух кварталах, и записан я всегда».</p>
         <cite>— Константин, комплекс №03, вторник</cite>
       </blockquote>
+    </section>
+
+    <!-- ДЕМО-БОТА: мини-виджет записи — владельцу показываем связку «сайт собирает, бот записывает» -->
+    <section class="demobot" id="demo" aria-labelledby="demo-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">07</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="demo-title">Попробуй бота прямо здесь</h2>
+        <p class="section-head__note">это демо: три нажатия — и ты «записан»</p>
+      </div>
+      <div class="demo" data-reveal>
+        <div class="demo__step" data-step="barber">
+          <p class="demo__label">1 &middot; кто стрижёт</p>
+          <div class="demo__chips" role="group" aria-label="Выбор барбера">
+            <button class="chip" type="button" data-barber="Артур">Артур · фейды</button>
+            <button class="chip" type="button" data-barber="Марк">Марк · классика</button>
+            <button class="chip" type="button" data-barber="Тим">Тим · бороды</button>
+            <button class="chip" type="button" data-barber="Лев">Лев · любая цель</button>
+          </div>
+        </div>
+        <div class="demo__step" data-step="time" hidden>
+          <p class="demo__label">2 &middot; когда</p>
+          <div class="demo__chips" role="group" aria-label="Выбор времени">
+            <button class="chip" type="button" data-time="сегодня · 14:00">сегодня · 14:00</button>
+            <button class="chip" type="button" data-time="сегодня · 17:30">сегодня · 17:30</button>
+            <button class="chip" type="button" data-time="завтра · 11:00">завтра · 11:00</button>
+            <button class="chip" type="button" data-time="суббота · 12:00">суббота · 12:00</button>
+          </div>
+        </div>
+        <div class="demo__ticket" data-step="done" hidden aria-live="polite">
+          <svg class="demo__qr" aria-hidden="true"></svg>
+          <p class="demo__who"></p>
+          <p class="demo__when"></p>
+          <p class="demo__code"></p>
+          <button class="chip chip--again" type="button">Пройти ещё раз</button>
+        </div>
+        <p class="demo__note">в настоящем боте здесь ещё напоминание за день и за час — и перезапись в два нажатия</p>
+      </div>
     </section>
 
     <section class="book" id="book" aria-labelledby="book-title">
@@ -322,10 +425,11 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/utils.js?v=6"></script>
-  <script defer src="js/animations.js?v=6"></script>
-  <script defer src="js/interactions.js?v=6"></script>
-  <script defer src="js/main.js?v=6"></script>
+  <script defer src="js/utils.js?v=7"></script>
+  <script defer src="js/animations.js?v=7"></script>
+  <script defer src="js/interactions.js?v=7"></script>
+  <script defer src="js/main.js?v=7"></script>
+  <script defer src="js/extras.js?v=7"></script>
 
   <script>
     window.setTimeout(function () {

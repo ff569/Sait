@@ -564,3 +564,150 @@ section { padding-inline: var(--gutter); }
   border-top: 1px solid var(--ink-line);
   font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--paper-dim);
 }
+
+/* ============================================================
+   16. ЛЕЗВИЕ — scratch-off (уникальный интерактив кейса)
+   Под canvas-фольгой лежит оффер; пользователь счищает фольгу
+   пальцем/мышью. Механика: destination-out по canvas.
+   ============================================================ */
+.blade__card {
+  position: relative;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 75, 58, 0.1), transparent 60%),
+    var(--ink-soft);
+}
+.blade__prize {
+  display: grid; gap: 0.7rem; justify-items: center;
+  text-align: center;
+  padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
+}
+.blade__kicker {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  color: var(--red);
+  letter-spacing: 0.02em;
+}
+.blade__text { color: var(--paper-dim); max-width: 34ch; }
+.blade__code {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  letter-spacing: 0.22em;
+  color: var(--paper);
+  border: 1px dashed var(--brass);
+  border-radius: 10px;
+  padding: 0.55em 1em;
+}
+.blade__foil {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%;
+  touch-action: none;              /* палец счищает, а не скроллит */
+  cursor: crosshair;
+  transition: opacity 0.9s ease 0.15s;
+}
+.blade__card.is-open .blade__foil { opacity: 0; pointer-events: none; }
+
+/* ---------- 17. РАБОТЫ — горизонтальная галерея (scroll-snap) ---------- */
+/* Секция без боковых отступов: трек выходит на край экрана (bleed),
+   head и прогресс-бар держат собственный gutter */
+.works { padding-inline: 0; }
+.works .section-head { padding-inline: var(--gutter); }
+.works__track {
+  display: flex; gap: clamp(0.8rem, 2.5vw, 1.4rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem var(--gutter) 1.4rem;
+  scrollbar-width: none;
+}
+.works__track::-webkit-scrollbar { display: none; }
+.works__track:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.work {
+  flex: 0 0 min(70vw, 320px);
+  scroll-snap-align: center;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.2rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(85% 55% at 75% 18%, rgba(255, 75, 58, 0.12), transparent 65%),
+    linear-gradient(160deg, var(--w1, #2a201a), var(--w2, #171310));
+}
+.work > svg {
+  position: absolute; left: 50%; top: 34%;
+  width: 42%; height: auto;
+  transform: translate(-50%, -50%);
+  color: rgba(240, 234, 224, 0.85);
+}
+.work__num {
+  position: absolute; top: 1rem; right: 1.1rem;
+  font-family: var(--font-mono); font-size: var(--fs-mono);
+  color: var(--brass);
+}
+.work__name {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+}
+.work__meta { color: var(--paper-dim); font-size: var(--fs-mono); font-family: var(--font-mono); margin-top: 0.3rem; }
+.works__bar {
+  height: 2px; margin-inline: var(--gutter);
+  background: rgba(240, 234, 224, 0.12);
+  border-radius: 2px; overflow: hidden;
+}
+.works__fill {
+  display: block; height: 100%;
+  background: var(--red);
+  transform: scaleX(0.1); transform-origin: left;
+}
+
+/* ---------- 18. ДЕМО-БОТА — мини-виджет записи ---------- */
+.demo {
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--ink-soft);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  display: grid; gap: 1.6rem;
+  max-width: 720px;
+}
+.demo [hidden] { display: none !important; }
+.demo__label {
+  font-family: var(--font-mono); font-size: var(--fs-mono);
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--paper-dim); margin-bottom: 0.8rem;
+}
+.demo__chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip {
+  font: inherit; font-size: 0.95rem;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  padding: 0.65rem 1.15rem;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, transform 0.15s var(--ease-out);
+  min-height: 44px;                    /* тач-таргет */
+}
+.chip:hover, .chip:focus-visible { border-color: var(--red); }
+.chip:active { transform: scale(0.95); }
+.demo__ticket {
+  display: grid; gap: 0.35rem; justify-items: center;
+  text-align: center;
+  padding: 1.8rem 1.2rem;
+  border: 1px dashed var(--red);
+  border-radius: var(--radius);
+  animation: ticket-pop 0.7s var(--ease-out);
+}
+.demo__qr { width: 96px; height: 96px; fill: var(--paper); shape-rendering: crispEdges; }
+.demo__who { font-family: var(--font-display); font-size: 1.15rem; margin-top: 0.6rem; }
+.demo__when { font-family: var(--font-mono); color: var(--brass); }
+.demo__code {
+  font-family: var(--font-mono); font-size: var(--fs-mono);
+  letter-spacing: 0.2em; color: var(--red);
+  margin-bottom: 0.8rem;
+}
+.demo__note { color: var(--paper-dim); font-size: var(--fs-mono); font-family: var(--font-mono); }
