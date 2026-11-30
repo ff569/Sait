@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e9dc">
+
+  <!-- ============================================================
+       ГЛАДЬ — демо-лендинг салона красоты (кейс №3 для портфолио).
+       Тот же движок, что у NOCTUA и ОСТРИЁ: IntersectionObserver + CSS,
+       GSAP только на прелоадер/интро. Отличия: единственный СВЕТЛЫЙ
+       кейс — hero собран по паттерну Blendy (motionsites): экран залит
+       пастелью, гигантское слово за флаконом, лепестки на разных
+       глубинах параллакса. Дисплейный шрифт — элегантный serif.
+       ============================================================ -->
+
+  <title>ГЛАДЬ — салон красоты · запись через бота за 15 секунд</title>
+  <meta name="description" content="Салон красоты ГЛАДЬ: маникюр, брови и ресницы, окрашивание, уход. Онлайн-запись через бота ВКонтакте за 15 секунд, без звонков. 5 лет, 8 мастеров, 2600 довольных гостей.">
+  <meta name="author" content="ГЛАДЬ">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ГЛАДЬ — салон красоты. Запись за 15 секунд">
+  <meta property="og:description" content="Маникюр, брови, окрашивание, уход. Запись через бота ВКонтакте: выбрала мастера, время — и готово.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ГЛАДЬ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ГЛАДЬ — салон красоты. Запись за 15 секунд">
+  <meta name="twitter:description" content="Запись через бота ВКонтакте за 15 секунд. Без звонков и ожидания.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem('noctua-motion') === 'off') {
+        document.documentElement.classList.add('motion-off');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/animations.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
+
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="preloader__letter">Г</span><span class="preloader__letter">Л</span><span class="preloader__letter">А</span><span class="preloader__letter">Д</span><span class="preloader__letter">Ь</span>
+      </div>
+      <div class="preloader__meta">
+        <span class="preloader__status" id="preloader-status">готовим зеркала…</span>
+        <span class="preloader__count" id="preloader-count">000</span>
+      </div>
+      <div class="preloader__bar"><span id="preloader-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="header" id="header">
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__logo" href="#hero" data-anchor>
+        <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 C 17 8, 17 15, 12 21 C 7 15, 7 8, 12 3 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        ГЛАДЬ
+      </a>
+      <ul class="header__links">
+        <li><a href="#why" data-anchor>Почему мы</a></li>
+        <li><a href="#services" data-anchor>Услуги</a></li>
+        <li><a href="#works" data-anchor>Работы</a></li>
+        <li><a href="#demo" data-anchor>Демо бота</a></li>
+        <li><a href="#visit" data-anchor>Как проходит</a></li>
+        <li><a href="#numbers" data-anchor>Цифры</a></li>
+      </ul>
+      <a class="btn btn--small header__cta" href="#book" data-anchor data-magnetic>
+        <span>Записаться</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <ul class="menu__list">
+        <li><a href="#why" data-anchor><span class="menu__num">01</span>Почему мы</a></li>
+        <li><a href="#services" data-anchor><span class="menu__num">02</span>Услуги</a></li>
+        <li><a href="#blade" data-anchor><span class="menu__num">03</span>Секрет</a></li>
+        <li><a href="#works" data-anchor><span class="menu__num">04</span>Работы</a></li>
+        <li><a href="#visit" data-anchor><span class="menu__num">05</span>Как проходит</a></li>
+        <li><a href="#numbers" data-anchor><span class="menu__num">06</span>Цифры</a></li>
+        <li><a href="#demo" data-anchor><span class="menu__num">07</span>Демо бота</a></li>
+        <li><a href="#book" data-anchor><span class="menu__num">08</span>Запись</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">ежедневно 10:00–22:00 · без выходных</p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO по паттерну Blendy: пастельный флад, гигантское слово за
+         флаконом, лепестки и пятна на разных глубинах (data-speed).
+         Порядок слоёв: флад → canvas-боке → виньетка → сцена → контент. -->
+    <section class="hero" id="hero" aria-label="Салон красоты ГЛАДЬ">
+      <div class="hero__flood" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__vignette" data-speed="0.3" aria-hidden="true"></div>
+
+      <div class="hero__stage">
+        <!-- Слово и флакон в одной grid-ячейке: флакон перекрывает слово,
+             как бутылка Blendy. Параллакс-иерархия: слово 0.4, флакон 0.15.
+             Флакон не боббит (правило Blendy: «продукт не боббит»). -->
+        <h1 class="hero__word" id="hero-title"><span data-split>ГЛАДЬ</span></h1>
+        <svg class="hero__product" data-speed="0.15" viewBox="0 0 120 200" role="img" aria-label="Флакон — символ салона">
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="48" y="10" width="24" height="32" rx="5"/>
+            <path d="M52 42 h16 M50 58 h20"/>
+            <rect x="30" y="58" width="60" height="118" rx="16"/>
+            <path d="M33 104 c 12 -7, 20 7, 32 0 c 8 -4, 14 -2, 22 2"/>
+            <path d="M42 74 v 62" opacity="0.45"/>
+          </g>
+          <ellipse cx="60" cy="148" rx="21" ry="14" fill="currentColor" opacity="0.14"/>
+          <path d="M96 26 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 Z" fill="currentColor" opacity="0.6"/>
+        </svg>
+
+        <!-- Плавающий декор: лепестки и жемчужины, боббят и едут медленнее слова -->
+        <svg class="hero__float hero__float--1" data-speed="0.55" data-bob viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 C 46 18, 46 40, 32 58 C 18 40, 18 18, 32 6 Z M32 14 V 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="hero__float hero__float--2" data-speed="0.55" data-bob viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 44 C 14 24, 30 12, 52 12 C 50 32, 36 46, 12 44 Z M16 40 C 26 32, 36 24, 46 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="hero__float hero__float--3" data-speed="0.55" data-bob viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 8 C 42 22, 50 30, 50 40 a 18 18 0 1 1 -36 0 C 14 30, 22 22, 32 8 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="hero__float hero__float--4" data-speed="0.55" data-bob viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="26" cy="26" r="4" fill="currentColor" opacity="0.5"/>
+        </svg>
+
+        <!-- Размытые пятна по углам — самая дальняя глубина -->
+        <span class="hero__blob hero__blob--tl" data-speed="0.75" aria-hidden="true"></span>
+        <span class="hero__blob hero__blob--br" data-speed="0.75" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero__content" data-speed="0.4">
+        <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>сегодня свободно 5 окон · запись за 15 секунд</p>
+        <p class="hero__sub" id="hero-sub">Салон, где можно просто выдохнуть: чай, тишина, мастер, который слышит с первого слова.<br>Запись — через бота, без звонков.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--big" href="#book" data-anchor data-magnetic>
+            <span>Записаться в бот</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link-plain" href="#services" data-anchor>Цены и услуги →</a>
+        </div>
+      </div>
+
+      <div class="hero__hint" data-speed="0.55" aria-hidden="true">
+        <span>листай — станет теплее</span>
+        <span class="hero__hint-line"></span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__chunk">маникюр · брови · ресницы · окрашивание · уход · спа для рук ·&nbsp;</span>
+        <span class="marquee__chunk">маникюр · брови · ресницы · окрашивание · уход · спа для рук ·&nbsp;</span>
+        <span class="marquee__chunk">маникюр · брови · ресницы · окрашивание · уход · спа для рук ·&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="manifest" id="why" aria-labelledby="manifest-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">01</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="manifest-title">Почему к нам возвращаются</h2>
+      </div>
+      <p class="manifest__text" id="manifest-text">
+        Потому что здесь не торопят. Мастер сначала спросит, как прошли твои
+        две недели, — и только потом возьмёт кисть. Здесь не делают
+        <em>на потоке</em>. Одна гостья — один час — один мастер.
+      </p>
+    </section>
+
+    <section class="programs" id="services" aria-labelledby="services-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">02</span>
+        <h2 class="section-head__title" data-reveal data-split-chars>Услуги и цены</h2>
+        <p class="section-head__note">в стоимость входит чай, тишина и разговор, если захочется</p>
+      </div>
+
+      <ul class="programs__grid">
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="26" y="12" width="12" height="16" rx="3"/>
+              <path d="M28 28 h8 M27 36 h10"/>
+              <rect x="20" y="36" width="24" height="18" rx="5"/>
+            </g>
+          </svg>
+          <span class="card__index">01</span>
+          <h3 class="card__title">Маникюр</h3>
+          <p class="card__text">Форма, кутикула, покрытие гель-лаком. Паллота на выбор или классический нюд.</p>
+          <span class="card__meta">60 мин · 2 400 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 24 Q32 16 50 24"/>
+              <path d="M18 30 Q32 24 46 30"/>
+              <path d="M24 36 q3 6 4 10 M40 36 q-3 6 -4 10"/>
+            </g>
+          </svg>
+          <span class="card__index">02</span>
+          <h3 class="card__title">Брови и ресницы</h3>
+          <p class="card__text">Ламинация, коррекция пинцетом, ламинирование ресниц. Утро без макияжа — это про вас.</p>
+          <span class="card__meta">75 мин · 1 800 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12 v14 M26 12 v14 M32 12 v14"/>
+              <rect x="16" y="8" width="20" height="4" rx="2"/>
+              <path d="M20 26 c -6 8, -6 16, 4 22 h8 c 10 -6, 10 -14, 4 -22"/>
+            </g>
+          </svg>
+          <span class="card__index">03</span>
+          <h3 class="card__title">Окрашивание</h3>
+          <p class="card__text">Тонирование, шатуш, блонд без желтизны. Чай, плед и честный разговор о цвете.</p>
+          <span class="card__meta">180 мин · 4 200 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 10 C 40 20, 46 26, 46 34 a 14 14 0 1 1 -28 0 C 18 26, 24 20, 32 10 Z"/>
+              <path d="M32 22 v 24"/>
+              <path d="M22 40 q 10 8 20 0"/>
+            </g>
+          </svg>
+          <span class="card__index">04</span>
+          <h3 class="card__title">Уход и спа</h3>
+          <p class="card__text">Чистые композиции, тёплые полотенца, ноль суеты. Час, после которого слышно себя.</p>
+          <span class="card__meta">90 мин · 3 000 ₽</span>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- ВУАЛЬ: scratch-off — стираешь «дыхание на зеркале» пальцем, забираешь скидку.
+         Уникальный интерактив кейса: тактильная механика, светлая фактура. -->
+    <section class="blade" id="blade" aria-labelledby="blade-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">03</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="blade-title">Секрет под вуалью</h2>
+        <p class="section-head__note">сгладь вуаль пальцем — как дыхание на зеркале</p>
+      </div>
+      <div class="blade__card" data-reveal>
+        <div class="blade__prize">
+          <p class="blade__kicker">−10% на первый визит</p>
+          <p class="blade__text">Под вуалью был код. Назови его боту — скидка уже ждёт.</p>
+          <p class="blade__code" aria-label="Промокод ГЛАДЬ минус 10">ГЛАДЬ&middot;10</p>
+          <a class="btn btn--solid" href="https://vk.me/utopia_demo" target="_blank" rel="noopener" data-magnetic>
+            <span>Забрать в боте</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <canvas class="blade__foil" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- РАБОТЫ: горизонтальная галерея на нативном scroll-snap — свайп вбок, ноль JS-зависимостей -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">04</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="works-title">Свежие работы</h2>
+        <p class="section-head__note">листай вбок — образы этой недели</p>
+      </div>
+      <div class="works__viewport" data-reveal>
+        <ul class="works__track" tabindex="0" aria-label="Галерея работ, листается свайпом вбок">
+          <li class="work" style="--w1:#f6dfe4; --w2:#f2cdd6;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M20 14 h24 v10 h-24 z M24 24 v26 a8 8 0 0 0 16 0 v-26 M32 34 v8 M26 10 h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">01</span>
+            <h3 class="work__name">Миндальный нюд</h3>
+            <p class="work__meta">маникюр · 60 мин</p>
+          </li>
+          <li class="work" style="--w1:#f3e3cf; --w2:#ecd2b0;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M14 24 Q32 16 50 24 M18 30 Q32 24 46 30 M24 38 q3 8 4 12 M40 38 q-3 8 -4 12 M32 38 v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">02</span>
+            <h3 class="work__name">Медный шатуш</h3>
+            <p class="work__meta">окрашивание · 3 ч</p>
+          </li>
+          <li class="work" style="--w1:#efe0e6; --w2:#e2c4d2;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M14 24 Q32 14 50 24 M16 32 Q32 22 48 32 M24 40 q3 7 4 11 M40 40 q-3 7 -4 11 M32 40 v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">03</span>
+            <h3 class="work__name">Естественные брови</h3>
+            <p class="work__meta">ламинация · 60 мин</p>
+          </li>
+          <li class="work" style="--w1:#efe6d8; --w2:#e5d3ba;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M32 12 C 41 22, 47 28, 47 36 a 15 15 0 1 1 -30 0 C 17 28, 23 22, 32 12 Z M32 24 v 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">04</span>
+            <h3 class="work__name">Вечерний образ</h3>
+            <p class="work__meta">укладка · 45 мин</p>
+          </li>
+        </ul>
+        <div class="works__bar" aria-hidden="true"><span class="works__fill"></span></div>
+      </div>
+    </section>
+
+    <!-- КАРТА ВИЗИТА: маршрут прорисовывается при входе в экран -->
+    <section class="constellation" id="visit" aria-labelledby="visit-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">05</span>
+        <h2 class="section-head__title" data-reveal data-split-chars>Как проходит визит</h2>
+        <p class="section-head__note">четыре шага — и никакого ожидания в очереди</p>
+      </div>
+
+      <div class="constellation__stage" id="constellation-stage">
+        <svg class="constellation__svg" viewBox="0 0 1000 560" role="img" aria-label="Схема визита: запись через бота, выбор мастера, час ухода с чаем, оплата и следующая запись">
+          <g class="constellation__lines" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M100 440 C 250 380, 300 220, 460 200"/>
+            <path d="M460 200 C 620 180, 700 240, 780 340"/>
+            <path d="M780 340 C 820 400, 760 470, 620 480"/>
+            <path d="M620 480 C 450 495, 220 480, 100 440"/>
+          </g>
+          <g class="constellation__stars">
+            <circle cx="100" cy="440" r="8"/>
+            <circle cx="460" cy="200" r="9"/>
+            <circle cx="780" cy="340" r="8"/>
+            <circle cx="620" cy="480" r="8"/>
+          </g>
+          <text class="constellation__label" x="120" y="420">1 · бот: мастер и время</text>
+          <text class="constellation__label" x="380" y="180">2 · приехала, чай</text>
+          <text class="constellation__label" x="700" y="320">3 · час для себя</text>
+          <text class="constellation__label" x="480" y="520">4 · оплата + след. визит</text>
+        </svg>
+        <p class="constellation__caption" data-reveal>
+          Запись живёт в боте ВКонтакте: выбираешь мастера и окно за 15 секунд,
+          получаешь напоминание за день и за час. Планы изменились — бот предложит
+          ближайшее свободное время сам.
+        </p>
+      </div>
+    </section>
+
+    <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">06</span>
+        <h2 class="section-head__title" data-reveal data-split-chars>Цифры без прикрас</h2>
+      </div>
+      <dl class="numbers__grid">
+        <div class="number" data-reveal>
+          <dt class="number__label">лет гладим в этом районе</dt>
+          <dd class="number__value"><span data-count="5">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">мастеров в команде</dt>
+          <dd class="number__value"><span data-count="8">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">гостей выходило за всё время</dt>
+          <dd class="number__value"><span data-count="2600">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">секунд занимает запись в боте</dt>
+          <dd class="number__value"><span data-count="15">0</span></dd>
+        </div>
+      </dl>
+      <blockquote class="numbers__quote" data-reveal>
+        <p>«Раньше ездила к своему мастеру через весь город. Теперь мой мастер — в двух кварталах, и записана я всегда. Даже напоминание приходит само».</p>
+        <cite>— Марина, маникюр + брови, четверг</cite>
+      </blockquote>
+    </section>
+
+    <!-- ДЕМО-БОТА: мини-виджет записи — владельцу показываем связку «сайт собирает, бот записывает» -->
+    <section class="demobot" id="demo" aria-labelledby="demo-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">07</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="demo-title">Попробуй бота прямо здесь</h2>
+        <p class="section-head__note">это демо: три нажатия — и ты «записан»</p>
+      </div>
+      <div class="demo" data-reveal>
+        <div class="demo__step" data-step="barber">
+          <p class="demo__label">1 &middot; кто стрижёт</p>
+          <div class="demo__chips" role="group" aria-label="Выбор мастера">
+            <button class="chip" type="button" data-barber="Анна">Анна · ногти</button>
+            <button class="chip" type="button" data-barber="Мария">Мария · брови</button>
+            <button class="chip" type="button" data-barber="Софья">Софья · волосы</button>
+            <button class="chip" type="button" data-barber="Дина">Дина · любая цель</button>
+          </div>
+        </div>
+        <div class="demo__step" data-step="time" hidden>
+          <p class="demo__label">2 &middot; когда</p>
+          <div class="demo__chips" role="group" aria-label="Выбор времени">
+            <button class="chip" type="button" data-time="сегодня · 14:00">сегодня · 14:00</button>
+            <button class="chip" type="button" data-time="сегодня · 17:30">сегодня · 17:30</button>
+            <button class="chip" type="button" data-time="завтра · 11:00">завтра · 11:00</button>
+            <button class="chip" type="button" data-time="суббота · 12:00">суббота · 12:00</button>
+          </div>
+        </div>
+        <div class="demo__ticket" data-step="done" hidden aria-live="polite">
+          <svg class="demo__qr" aria-hidden="true"></svg>
+          <p class="demo__who"></p>
+          <p class="demo__when"></p>
+          <p class="demo__code"></p>
+          <button class="chip chip--again" type="button">Пройти ещё раз</button>
+        </div>
+        <p class="demo__note">в настоящем боте здесь ещё напоминание за день и за час — и перезапись в два нажатия</p>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <h2 class="book__title" id="book-title" data-reveal data-split-chars>
+        <span data-split>ЧАЙ НАБИРАЕТСЯ.</span><br>
+        <span data-split>БОТ ЗНАЕТ ОКНО.</span>
+      </h2>
+      <p class="book__sub" data-reveal>Нажми — откроется бот во ВКонтакте. Мастер, время, подтверждение: 15 секунд, без звонков.</p>
+      <!-- ЗАМЕНИТЬ: href на реальную ссылку бота «Утопия» во ВКонтакте (формат https://vk.me/<имя> или https://vk.com/<сообщество>) -->
+      <a class="btn btn--big btn--solid" href="https://vk.me/utopia_demo" target="_blank" rel="noopener" data-magnetic data-reveal>
+        <span>Записаться через бота ВКонтакте</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="book__note" data-reveal>или позвони: +7 (000) 000-00-00 · ежедневно 10:00–22:00</p>
+    </section>
+
+    <footer class="footer" aria-label="Подвал сайта">
+      <div class="footer__row">
+        <p class="footer__brand">ГЛАДЬ</p>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#why" data-anchor>Почему мы</a>
+          <a href="#services" data-anchor>Услуги</a>
+          <a href="#book" data-anchor>Запись</a>
+        </nav>
+        <p class="footer__meta">демо-кейс · все адреса и цены вымышлены</p>
+      </div>
+      <p class="footer__legal">© 2025 ГЛАДЬ. Мягкое держим при себе. · Демо-лендинг для портфолио.</p>
+    </footer>
+
+  </main>
+
+  <button class="motion-toggle" id="motion-toggle" aria-pressed="true" title="Выключить анимации" aria-label="Включить или выключить анимации">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/utils.js?v=8"></script>
+  <script defer src="js/animations.js?v=8"></script>
+  <script defer src="js/interactions.js?v=8"></script>
+  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/extras.js?v=8"></script>
+
+  <script>
+    window.setTimeout(function () {
+      var pre = document.getElementById('preloader');
+      if (pre && !window.NOCTUA_READY) {
+        pre.classList.add('is-done');
+        document.body.classList.remove('is-locked');
+      }
+    }, 6000);
+  </script>
+</body>
+</html>

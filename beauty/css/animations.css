@@ -1,0 +1,130 @@
+/* ============================================================
+   NOCTUA — animations.css
+   Скролл-анимации на CSS + IntersectionObserver (без библиотек).
+   Важно: скрытые стартовые состояния включаются только при
+   `html.js` (класс ставит инлайн-скрипт в <head>) — без JS весь
+   контент остаётся видимым.
+   ============================================================ */
+
+/* ---------- Reveal: элементы «всплывают» при входе в экран ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(48px) scale(0.985);
+  transition:
+    opacity 1s var(--ease-out) var(--rd, 0s),
+    transform 1s var(--ease-out) var(--rd, 0s);
+}
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Посимвольный каскад заголовков (CTA и крупные надписи) — без GSAP */
+.js [data-split-chars] .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em);
+  transition:
+    opacity 0.5s ease var(--cd, 0s),
+    transform 0.6s var(--ease-out) var(--cd, 0s);
+}
+.js [data-split-chars].is-revealed .char {
+  opacity: 1;
+  transform: none;
+}
+
+/* Карточки: после ревила hover-подъём снова мгновенный */
+.js .card.is-revealed { transition: transform 0.5s var(--ease-out), background 0.4s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card.is-revealed:hover { transform: translateY(-6px) !important; }
+}
+
+/* ---------- Манифест: слова всплывают каскадом ---------- */
+.js .manifest__text .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em);
+  transition:
+    opacity 0.6s ease var(--wd, 0s),
+    transform 0.6s var(--ease-out) var(--wd, 0s);
+}
+.js .manifest__text.is-revealed .word {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Созвездие: звёзды загораются, линии дорисовываются ---------- */
+.js .constellation__stars circle {
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+  transform-box: fill-box;   /* scale от центра каждой звезды, а не всего SVG */
+}
+.js .constellation__stage.is-drawn .constellation__stars circle {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Линии: dashoffset управляется из JS (значения измеряются реально) */
+
+/* ---------- Прелоадер после ухода — вне потока ---------- */
+.preloader.is-done { display: none; }
+
+/* ---------- Мелкие keyframes ---------- */
+@keyframes hint-drift {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+}
+.hero__hint-line { animation: hint-drift 2.4s var(--ease-out) infinite; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.hero__pulse { animation: pulse 2.2s ease-in-out infinite, blink 2.2s ease-in-out infinite; }
+
+/* ---------- Доступность: полный покой по явному выбору пользователя ----------
+   Кнопка-переключатель ставит html.motion-off и запоминает выбор в localStorage.
+   Системную prefers-reduced-motion не используем: на многих Android она включена
+   незаметно («Убрать анимации» в доступности) и незаслуженно убивала всю анимацию. */
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.motion-off .js [data-reveal],
+html.motion-off .js [data-split-chars] .char,
+html.motion-off .js .manifest__text .word,
+html.motion-off .js .constellation__stars circle,
+html.motion-off.js [data-reveal],
+html.motion-off.js [data-split-chars] .char,
+html.motion-off.js .manifest__text .word,
+html.motion-off.js .constellation__stars circle {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.motion-off .js .constellation__lines path,
+html.motion-off.js .constellation__lines path { stroke-dashoffset: 0 !important; }
+
+/* ---------- Idle bob (урок MotionSites) ----------
+   Декор живёт даже без скролла: ±6px по вертикали и ±2° по повороту,
+   длительность 3.2–5.2s и отрицательная задержка задаётся из extras.js
+   сид-рандомом — ни две детали не двигаются в ногу.
+   Важно: анимируем независимые свойства translate/rotate, а не transform,
+   чтобы не конфликтовать с центрированием и hover-эффектами.
+   Полоса и hero-контент не боббят (правило Blendy: «продукт не боббит»). */
+@keyframes bob {
+  from { translate: 0 -6px; rotate: -2deg; }
+  to   { translate: 0 6px;  rotate: 2deg; }
+}
+html.js:not(.motion-off) [data-bob] {
+  animation: bob var(--bob-dur, 4s) ease-in-out var(--bob-delay, 0s) infinite alternate;
+}
+/* prefers-reduced-motion сознательно НЕ учитываем (решение проекта):
+   управление анимациями — только кнопка ✦ / html.motion-off */
+
+/* ---------- Талон демо-бота: появляется с отскоком ---------- */
+@keyframes ticket-pop {
+  from { opacity: 0; transform: translateY(26px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
