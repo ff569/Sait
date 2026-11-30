@@ -1,31 +1,24 @@
 /* ============================================================
    NOCTUA — animations.js
-   Генеративный звёздный canvas + вся GSAP-хореография скролла.
-   Запускается после utils.js (defer, порядок сохранён).
+   Архитектура (после рефакторинга):
+   • Скролл-анимации НЕ зависят от CDN: IntersectionObserver + CSS.
+     ScrollTrigger в некоторых окружениях не срабатывает — поэтому
+     reveal, счётчики и созвездие теперь библиотеко-независимые.
+   • GSAP остался только там, где он надёжен: прелоадер и hero-интро.
    ============================================================ */
 
 (() => {
   const { reducedMotion, isTouch, rand, onVisible } = window.NOCTUA;
-
-  /* Если GSAP не догрузился (медленный CDN, блокировка провайдером) —
-     сайт обязан остаться рабочим: убираем прелоадер без анимаций. */
-  if (!window.gsap || !window.ScrollTrigger) {
-    document.getElementById('preloader')?.classList.add('is-done');
-    document.body.classList.remove('is-locked');
-    window.NOCTUA_READY = true;
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
   /* ============================================================
      1. ЗВЁЗДНОЕ НЕБО — генеративный hero-фон на canvas
-     Решения:
-     • 3 слоя параллакса с разной глубиной — дёшево и объёмно;
-     • количество звёзд зависит от площади экрана (не от DPR!),
-       иначе 4K-монитор убивает FPS;
-     • метеоры редкие (раз в 4–9 с) — дефицит = ценность;
-     • reducedMotion: одна статичная отрисовка, без цикла.
+     Перф-решения (фикс «лагает при скролле вверх»):
+     • DPR ограничен 1.5 на таче и 2 на десктопе;
+     • плотность звёзд ниже на мобильных;
+     • рендер полностью останавливается, когда hero вне вьюпорта
+       и когда вкладка скрыта;
+     • метеоры чаще и ярче (2.5–6 с), с горящей головой.
      ============================================================ */
   const initStarfield = () => {
     const canvas = document.getElementById('starfield');
@@ -39,25 +32,24 @@
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
 
     const build = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2); // DPR выше 2 не даёт видимой разницы
+      const dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2);
       canvas.width = canvas.offsetWidth * dpr;
       canvas.height = canvas.offsetHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Плотность подгоняем под площадь: ~1 звезда на 1800px², на таче — реже
       const area = canvas.offsetWidth * canvas.offsetHeight;
-      const density = isTouch ? 4200 : 1800;
-      const count = reducedMotion ? Math.min(160, area / 4200) : Math.min(420, area / density);
+      const density = isTouch ? 3600 : 1600;
+      const count = Math.min(isTouch ? 220 : 480, area / density);
 
       stars = Array.from({ length: count }, () => ({
         x: rand(0, canvas.offsetWidth),
         y: rand(0, canvas.offsetHeight),
         r: rand(0.4, 1.6),
-        depth: rand(0.2, 1),                 // глубина = фактор параллакса
+        depth: rand(0.2, 1),
         baseAlpha: rand(0.25, 0.95),
         phase: rand(0, Math.PI * 2),
         speed: rand(0.4, 1.4),
-        warm: Math.random() < 0.12           // часть звёзд — тёплые, как акцент бренда
+        warm: Math.random() < 0.12
       }));
     };
 
@@ -75,10 +67,12 @@
     };
 
     const spawnMeteor = () => {
+      const goingLeft = Math.random() < 0.7;
       meteors.push({
-        x: rand(canvas.offsetWidth * 0.2, canvas.offsetWidth),
-        y: rand(0, canvas.offsetHeight * 0.3),
-        vx: -rand(6, 10), vy: rand(3, 5),
+        x: goingLeft ? rand(canvas.offsetWidth * 0.3, canvas.offsetWidth) : rand(0, canvas.offsetWidth * 0.7),
+        y: rand(0, canvas.offsetHeight * 0.35),
+        vx: (goingLeft ? -1 : 1) * rand(7, 11),
+        vy: rand(3, 5),
         life: 1
       });
     };
@@ -87,23 +81,28 @@
       const w = canvas.offsetWidth, h = canvas.offsetHeight;
       ctx.clearRect(0, 0, w, h);
 
-      mouse.x += (mouse.tx - mouse.x) * 0.04; // инерция параллакса
+      mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
 
       stars.forEach((s) => drawStar(s, t / 1000, mouse.x, mouse.y));
 
       meteors = meteors.filter((m) => m.life > 0);
       meteors.forEach((m) => {
-        m.x += m.vx; m.y += m.vy; m.life -= 0.012;
-        const grad = ctx.createLinearGradient(m.x, m.y, m.x + 60, m.y - 30);
-        grad.addColorStop(0, `rgba(244, 239, 230, ${0.9 * m.life})`);
-        grad.addColorStop(1, 'rgba(244, 239, 230, 0)');
+        m.x += m.vx; m.y += m.vy; m.life -= 0.014;
+        const tailX = m.x - m.vx * 9, tailY = m.y - m.vy * 9;
+        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 236, 200, ${0.95 * m.life})`);
+        grad.addColorStop(1, 'rgba(255, 236, 200, 0)');
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(m.x, m.y);
-        ctx.lineTo(m.x + 60, m.y - 30);
+        ctx.lineTo(tailX, tailY);
         ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 244, 220, ${m.life})`;
+        ctx.fill();
       });
 
       if (running) rafId = requestAnimationFrame(draw);
@@ -112,7 +111,7 @@
     const start = () => {
       if (running) return;
       running = true;
-      if (reducedMotion) { draw(0); running = false; return; } // один статичный кадр
+      if (reducedMotion) { draw(0); running = false; return; }
       rafId = requestAnimationFrame(draw);
     };
     const stop = () => {
@@ -123,19 +122,20 @@
     build();
     start();
 
-    // Рисуем только пока hero в вьюпорте
     onVisible(canvas, start, stop);
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? stop() : onVisible(canvas, start, stop);
+    });
 
-    // Метеоры живут по таймеру, независимому от rAF
+    // Метеоры: заметно чаще, чем в первой версии
     if (!reducedMotion) {
       const loop = () => {
         if (running) spawnMeteor();
-        setTimeout(loop, rand(4000, 9000));
+        setTimeout(loop, rand(2500, 6000));
       };
-      setTimeout(loop, rand(2000, 4000));
+      setTimeout(loop, rand(800, 2000));
     }
 
-    // Параллакс за мышью — только desktop; на таче небо дышит само
     if (!isTouch) {
       window.addEventListener('pointermove', (e) => {
         mouse.tx = e.clientX / window.innerWidth;
@@ -143,7 +143,6 @@
       }, { passive: true });
     }
 
-    // Пересборка с дебаунсом — resize меняет и плотность, и позиции
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
@@ -152,16 +151,24 @@
   };
 
   /* ============================================================
-     2. ПРЕЛОАДЕР — счётчик, буквы, шторка
+     2. ПРЕЛОАДЕР (GSAP; при его отсутствии — мгновенный fallback)
      ============================================================ */
+  const hidePreloader = () => {
+    document.getElementById('preloader')?.classList.add('is-done');
+    document.body.classList.remove('is-locked');
+  };
+
   const preloader = () => {
     const el = document.getElementById('preloader');
     if (!el) { window.NOCTUA_READY = true; return Promise.resolve(); }
 
     document.body.classList.add('is-locked');
-    // Флаг для страховочного таймера в index.html: ставим заранее,
-    // потому что страховой таймер стартует раньше deferred-скриптов
     window.NOCTUA_READY = true;
+
+    if (!window.gsap || reducedMotion) {
+      hidePreloader();
+      return Promise.resolve();
+    }
 
     const count = document.getElementById('preloader-count');
     const bar = document.getElementById('preloader-bar');
@@ -169,24 +176,13 @@
     const statuses = ['настраиваем оптику…', 'ловим фокус…', 'открываем купол…', 'тьма готова'];
 
     return new Promise((resolve) => {
-      if (reducedMotion) {
-        el.classList.add('is-done');
-        document.body.classList.remove('is-locked');
-        resolve();
-        return;
-      }
-
       const tl = gsap.timeline({ onComplete: resolve });
 
-      // Буквы бренда всплывают каскадом
-      tl.to('.preloader__letter', {
-        y: 0, duration: 0.9, stagger: 0.06, ease: 'power4.out'
-      }, 0.1);
+      tl.to('.preloader__letter', { y: 0, duration: 0.9, stagger: 0.06, ease: 'power4.out' }, 0.1);
 
-      // Счётчик 000 → 100 с живой сменой статусов
       const state = { v: 0 };
       tl.to(state, {
-        v: 100, duration: 1.8, ease: 'power2.inOut',
+        v: 100, duration: 1.6, ease: 'power2.inOut',
         onUpdate: () => {
           const v = Math.round(state.v);
           count.textContent = String(v).padStart(3, '0');
@@ -195,7 +191,6 @@
         }
       }, 0.2);
 
-      // Шторка уезжает вверх, счётчик догорает
       tl.to('.preloader__meta', { opacity: 0, duration: 0.3 }, '-=0.1');
       tl.to(el, {
         yPercent: -100, duration: 0.9, ease: 'power4.inOut',
@@ -206,13 +201,14 @@
   };
 
   /* ============================================================
-     3. HERO-ИНТРО — split-text заголовок после прелоадера
+     3. HERO-ИНТРО — split-text заголовок (GSAP)
+     Если GSAP нет — ничего не прячем, текст просто виден сразу.
      ============================================================ */
   const heroIntro = () => {
-    if (reducedMotion) return;
+    if (!window.gsap || reducedMotion) return;
 
     const chars = [];
-    document.querySelectorAll('#hero-title [data-split]').forEach((el) => {
+    $$('#hero-title [data-split]').forEach((el) => {
       chars.push(...NOCTUA.splitText(el));
     });
 
@@ -228,167 +224,200 @@
   };
 
   /* ============================================================
-     4. SCROLL-РЕВИЛЫ — заголовки, манифест, карточки, CTA
+     4. REVEAL-СИСТЕМА (IntersectionObserver + CSS) — «всплытие» секций.
+     Гарантированно работает без каких-либо библиотек.
      ============================================================ */
-  const scrollReveals = () => {
-    if (reducedMotion) return;
+  const initReveals = () => {
+    const els = $$('[data-reveal]');
+    if (!els.length) return;
 
-    // Заголовки секций: сплит по словам, каскад снизу
-    document.querySelectorAll('[data-split-reveal]').forEach((el) => {
-      const chars = NOCTUA.splitText(el);
-      gsap.from(chars, {
-        yPercent: 60, opacity: 0, duration: 0.7,
-        stagger: 0.015, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-      });
-    });
-
-    // Манифест: слова проявляются по мере чтения — темп задаёт скролл
-    const manifestText = document.getElementById('manifest-text');
-    if (manifestText) {
-      // Сплит по словам с сохранением <em> как отдельного слова
-      const source = [...manifestText.childNodes];
-      const parts = source.map((node) => ({ text: node.textContent, em: node.nodeName === 'EM' }));
-      manifestText.setAttribute('aria-label', parts.map((p) => p.text).join('').trim());
-      manifestText.textContent = '';
-
-      parts.forEach(({ text, em }) => {
-        text.split(/\s+/).filter(Boolean).forEach((word) => {
-          const span = document.createElement('span');
-          span.className = 'word';
-          span.setAttribute('aria-hidden', 'true');
-          if (em) {
-            const e = document.createElement('em');
-            e.textContent = word;
-            span.appendChild(e);
-          } else {
-            span.textContent = word;
-          }
-          manifestText.appendChild(span);
-          manifestText.appendChild(document.createTextNode(' '));
-        });
-      });
-
-      gsap.from(manifestText.querySelectorAll('.word'), {
-        opacity: 0.12, yPercent: 30,
-        stagger: 0.06, ease: 'none',
-        scrollTrigger: {
-          trigger: manifestText, start: 'top 80%', end: 'bottom 45%',
-          scrub: 0.6
-        }
-      });
-    }
-
-    // Карточки программ: каскадный подъём; clearProps освобождает
-    // inline-стили, чтобы CSS-hover и tilt работали после ревила
-    gsap.from('.card', {
-      y: 60, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: '.programs__grid', start: 'top 85%', once: true }
-    });
-
-    // CTA-заголовок
-    document.querySelectorAll('.book__title [data-split]').forEach((el) => {
-      const chars = NOCTUA.splitText(el);
-      gsap.from(chars, {
-        yPercent: 80, opacity: 0, duration: 0.8,
-        stagger: 0.02, ease: 'power4.out',
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-      });
-    });
-
-    // Цитата
-    gsap.from('#numbers-quote', {
-      opacity: 0, y: 40, duration: 1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#numbers-quote', start: 'top 85%', once: true }
-    });
-  };
-
-  /* ============================================================
-     5. СОЗВЕЗДИЕ — SVG-линии прорисовываются скроллом (scrub)
-     Решение: каждому path задаём dasharray = длине, дальше
-     ScrollTrigger просто крутит dashoffset. Работает как «рука,
-     соединяющая звёзды» — идеально под механику скролла.
-     ============================================================ */
-  const constellationDraw = () => {
-    const stage = document.getElementById('constellation-stage');
-    if (!stage) return;
-
-    const paths = stage.querySelectorAll('.constellation__lines path');
-    paths.forEach((path) => {
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = String(len);
-      path.style.strokeDashoffset = String(len);
-    });
-
-    if (reducedMotion) {
-      paths.forEach((p) => { p.style.strokeDashoffset = '0'; });
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-revealed'));
       return;
     }
 
-    gsap.to(paths, {
-      strokeDashoffset: 0,
-      ease: 'none',
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: stage, start: 'top 75%', end: 'bottom 55%', scrub: 0.5
-      }
+    // Каскадная задержка внутри общего родителя (карточки, цифры)
+    const groups = new Map();
+    els.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = groups.get(parent) || 0;
+      groups.set(parent, idx + 1);
+      el.style.setProperty('--rd', `${Math.min(idx * 0.1, 0.5)}s`);
     });
 
-    // Звёзды загораются последовательно — «вслед за линиями»
-    gsap.from(stage.querySelectorAll('.constellation__stars circle'), {
-      scale: 0, transformOrigin: 'center', opacity: 0,
-      duration: 0.5, stagger: 0.08, ease: 'back.out(2.5)',
-      scrollTrigger: { trigger: stage, start: 'top 70%', once: true }
-    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-revealed');
+        io.unobserve(el);
+        // После входа убираем задержку, чтобы hover-эффекты были мгновенными
+        setTimeout(() => { el.style.transitionDelay = '0s'; }, 1400);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-    gsap.from('#constellation-caption', {
-      opacity: 0, y: 30, duration: 0.8,
-      scrollTrigger: { trigger: '#constellation-caption', start: 'top 90%', once: true }
-    });
+    els.forEach((el) => io.observe(el));
   };
 
   /* ============================================================
-     6. ПАРАЛЛАКС — hero-контент уплывает медленнее скролла
+     5. МАНИФЕСТ — слова всплывают каскадом («рассвет») по скроллу
      ============================================================ */
-  const parallax = () => {
-    if (reducedMotion) return;
-    gsap.to('.hero__content', {
-      yPercent: 18, opacity: 0.4, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-  };
+  const initManifest = () => {
+    const box = document.getElementById('manifest-text');
+    if (!box) return;
 
-  /* ============================================================
-     7. СЧЁТЧИКИ ЦИФР — один раз при входе в вьюпорт
-     ============================================================ */
-  const counters = () => {
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const target = parseInt(el.dataset.count, 10);
-      if (reducedMotion) { el.textContent = target.toLocaleString('ru-RU'); return; }
+    // Сплит по словам с сохранением <em>
+    const parts = [...box.childNodes].map((node) => ({
+      text: node.textContent,
+      em: node.nodeName === 'EM'
+    }));
+    box.setAttribute('aria-label', parts.map((p) => p.text).join('').trim());
+    box.textContent = '';
 
-      el.closest('.number')?.classList.add('is-visible');
-      const state = { v: 0 };
-      gsap.to(state, {
-        v: target, duration: 1.8, ease: 'power2.out',
-        onUpdate: () => { el.textContent = Math.round(state.v).toLocaleString('ru-RU'); },
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+    let i = 0;
+    parts.forEach(({ text, em }) => {
+      text.split(/\s+/).filter(Boolean).forEach((word) => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.setAttribute('aria-hidden', 'true');
+        if (em) {
+          const e = document.createElement('em');
+          e.textContent = word;
+          span.appendChild(e);
+        } else {
+          span.textContent = word;
+        }
+        span.style.setProperty('--wd', `${Math.min(i * 0.04, 1.2)}s`);
+        i += 1;
+        box.appendChild(span);
+        box.appendChild(document.createTextNode(' '));
       });
     });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      box.classList.add('is-revealed');
+      return;
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        box.classList.add('is-revealed');
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(box);
   };
 
-  /* ---------- Точка входа модуля: вызывается из main.js после прелоадера ----------
-     Каждый блок в своём try/catch: ошибка в одной анимации
-     не должна убивать остальные секции. */
+  /* ============================================================
+     6. СОЗВЕЗДИЕ — линии соединяются, когда секция входит в экран
+     (CSS transition + пер-элементные задержки вместо ScrollTrigger:
+      надёжно в любом браузере)
+     ============================================================ */
+  const initConstellation = () => {
+    const stage = document.getElementById('constellation-stage');
+    if (!stage) return;
+
+    $$('.constellation__lines path', stage).forEach((path, i) => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+      path.style.transition = `stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) ${i * 0.14}s`;
+    });
+
+    $$('.constellation__stars circle', stage).forEach((star, i) => {
+      star.style.transition = `opacity 0.5s ease ${0.3 + i * 0.1}s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.3 + i * 0.1}s`;
+    });
+
+    const draw = () => stage.classList.add('is-drawn');
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      // Без анимации: линии уже нарисованы
+      $$('.constellation__lines path', stage).forEach((p) => {
+        p.style.strokeDashoffset = '0';
+        p.style.transition = 'none';
+      });
+      draw();
+      return;
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      // Стартуем, когда видно 40% сцены — эффект успевает прочитаться
+      if (entry.isIntersecting) {
+        requestAnimationFrame(draw);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(stage);
+  };
+
+  /* ============================================================
+     7. СЧЁТЧИКИ ЦИФР — честный пересчёт 0 → 2240 через rAF,
+     без GSAP: стартует один раз при входе в вьюпорт
+     ============================================================ */
+  const initCounters = () => {
+    const els = $$('[data-count]');
+    if (!els.length) return;
+
+    const animate = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const dur = 1500;
+      const t0 = performance.now();
+      const ease = (t) => 1 - Math.pow(1 - t, 3); // ease-out cubic
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(target * ease(p)).toLocaleString('ru-RU');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      els.forEach((el) => {
+        el.textContent = parseInt(el.dataset.count, 10).toLocaleString('ru-RU');
+      });
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animate(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+  };
+
+  /* ============================================================
+     8. ПАРАЛЛАКС HERO — вручную на rAF: работает и с Lenis,
+     и с нативным скроллом, без ScrollTrigger
+     ============================================================ */
+  const initParallax = () => {
+    if (reducedMotion) return;
+    const content = document.querySelector('.hero__content');
+    if (!content) return;
+
+    let lastY = -1;
+    const update = () => {
+      const y = window.scrollY;
+      if (y > window.innerHeight || y === lastY) return;
+      lastY = y;
+      content.style.transform = `translateY(${y * 0.35}px)`;
+      content.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.8)));
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  };
+
+  /* ---------- Точка входа модуля ---------- */
   window.NOCTUA.initAnimations = async () => {
     const safe = (name, fn) => { try { fn(); } catch (e) { console.warn('NOCTUA:', name, e); } };
     safe('starfield', initStarfield);
     await preloader();
     safe('heroIntro', heroIntro);
-    safe('scrollReveals', scrollReveals);
-    safe('constellation', constellationDraw);
-    safe('parallax', parallax);
-    safe('counters', counters);
-    ScrollTrigger.refresh();
+    safe('reveals', initReveals);
+    safe('manifest', initManifest);
+    safe('constellation', initConstellation);
+    safe('counters', initCounters);
+    safe('parallax', initParallax);
   };
 })();

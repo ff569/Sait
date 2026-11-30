@@ -16,16 +16,16 @@
   let lenis = null;
 
   const initSmoothScroll = () => {
-    if (reducedMotion || typeof Lenis === 'undefined') return;
+    if (reducedMotion || typeof Lenis === 'undefined' || typeof gsap === 'undefined') return;
 
     lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
-      // На таче НЕ включаем: нативный скролл iOS быстрее и предсказуемее
-      smoothTouch: false
+      // На таче НЕ включаем: нативный инерционный скролл быстрее и предсказуемее
+      syncTouch: false
     });
 
-    lenis.on('scroll', ScrollTrigger.update);
+    // Один rAF-цикл на весь сайт: Lenis живёт в тикере GSAP
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   };
@@ -144,9 +144,6 @@
       console.warn('NOCTUA: animations', e);
       forceShowContent();
     }
-
-    // Пересчёт триггеров после полной загрузки (картинок нет, но layout может догрузиться)
-    window.addEventListener('load', () => ScrollTrigger.refresh());
   };
 
   if (document.readyState === 'loading') {
