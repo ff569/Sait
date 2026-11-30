@@ -9,12 +9,26 @@
 /* ---------- Reveal: элементы «всплывают» при входе в экран ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(48px) scale(0.985);
   transition:
-    opacity 0.9s var(--ease-out) var(--rd, 0s),
-    transform 0.9s var(--ease-out) var(--rd, 0s);
+    opacity 1s var(--ease-out) var(--rd, 0s),
+    transform 1s var(--ease-out) var(--rd, 0s);
 }
 .js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Посимвольный каскад заголовков (CTA и крупные надписи) — без GSAP */
+.js [data-split-chars] .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em);
+  transition:
+    opacity 0.5s ease var(--cd, 0s),
+    transform 0.6s var(--ease-out) var(--cd, 0s);
+}
+.js [data-split-chars].is-revealed .char {
   opacity: 1;
   transform: none;
 }
@@ -79,9 +93,11 @@ html.motion-off *::after {
   transition: none !important;
 }
 html.motion-off .js [data-reveal],
+html.motion-off .js [data-split-chars] .char,
 html.motion-off .js .manifest__text .word,
 html.motion-off .js .constellation__stars circle,
 html.motion-off.js [data-reveal],
+html.motion-off.js [data-split-chars] .char,
 html.motion-off.js .manifest__text .word,
 html.motion-off.js .constellation__stars circle {
   opacity: 1 !important;

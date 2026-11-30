@@ -199,6 +199,19 @@
     }
 
     // Каскадная задержка внутри общего родителя (карточки, цифры)
+    // Заголовки с посимвольным каскадом: сплитим заранее и раздаем
+    // задержки буквам — включается тем же .is-revealed, что и блок
+    els.forEach((el) => {
+      if (!el.hasAttribute('data-split-chars')) return;
+      let i = 0;
+      el.querySelectorAll('[data-split]').forEach((span) => {
+        NOCTUA.splitText(span).forEach((ch) => {
+          ch.style.setProperty('--cd', `${Math.min(i * 0.022, 0.7)}s`);
+          i += 1;
+        });
+      });
+    });
+
     const groups = new Map();
     els.forEach((el) => {
       const parent = el.parentElement;
@@ -216,7 +229,7 @@
         // После входа убираем задержку, чтобы hover-эффекты были мгновенными
         setTimeout(() => { el.style.transitionDelay = '0s'; }, 1400);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
 
     els.forEach((el) => io.observe(el));
   };
