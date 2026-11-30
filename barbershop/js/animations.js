@@ -204,12 +204,16 @@
     els.forEach((el) => {
       if (!el.hasAttribute('data-split-chars')) return;
       let i = 0;
-      el.querySelectorAll('[data-split]').forEach((span) => {
-        NOCTUA.splitText(span).forEach((ch) => {
-          ch.style.setProperty('--cd', `${Math.min(i * 0.022, 0.7)}s`);
-          i += 1;
-        });
-      });
+      const bump = (ch) => {
+        ch.style.setProperty('--cd', `${Math.min(i * 0.022, 0.7)}s`);
+        i += 1;
+      };
+      const spans = el.querySelectorAll('[data-split]');
+      if (spans.length) {
+        spans.forEach((span) => NOCTUA.splitText(span).forEach(bump));
+      } else {
+        NOCTUA.splitText(el).forEach(bump);
+      }
     });
 
     const groups = new Map();
@@ -229,7 +233,9 @@
         // После входа убираем задержку, чтобы hover-эффекты были мгновенными
         setTimeout(() => { el.style.transitionDelay = '0s'; }, 1400);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
+    // threshold: 0 — триггер в момент, когда верх элемента пересекает линию 90% экрана:
+    // анимация отыгрывается НА ГЛАЗАХ при доскролле, а не за нижним краем
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
     els.forEach((el) => io.observe(el));
   };
@@ -279,7 +285,7 @@
         box.classList.add('is-revealed');
         io.disconnect();
       }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
     io.observe(box);
   };
 
@@ -321,7 +327,7 @@
         requestAnimationFrame(draw);
         io.disconnect();
       }
-    }, { threshold: 0.4 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     io.observe(stage);
   };
 

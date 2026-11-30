@@ -241,12 +241,16 @@
     els.forEach((el) => {
       if (!el.hasAttribute('data-split-chars')) return;
       let i = 0;
-      el.querySelectorAll('[data-split]').forEach((span) => {
-        NOCTUA.splitText(span).forEach((ch) => {
-          ch.style.setProperty('--cd', `${Math.min(i * 0.022, 0.7)}s`);
-          i += 1;
-        });
-      });
+      const bump = (ch) => {
+        ch.style.setProperty('--cd', `${Math.min(i * 0.022, 0.7)}s`);
+        i += 1;
+      };
+      const spans = el.querySelectorAll('[data-split]');
+      if (spans.length) {
+        spans.forEach((span) => NOCTUA.splitText(span).forEach(bump));
+      } else {
+        NOCTUA.splitText(el).forEach(bump);
+      }
     });
 
     // Каскадная задержка внутри общего родителя (карточки, цифры)
@@ -267,7 +271,10 @@
         // После входа убираем задержку, чтобы hover-эффекты были мгновенными
         setTimeout(() => { el.style.transitionDelay = '0s'; }, 1400);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
+    // threshold: 0 — триггер в момент, когда верх элемента пересекает линию 90% экрана:
+    // анимация отыгрывается НА ГЛАЗАХ при доскролле, а не за нижним краем
+    // (раньше высокий порог срабатывал, пока блок был вне экрана, и текст «резко» стоял финально)
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
     els.forEach((el) => io.observe(el));
   };
@@ -317,7 +324,8 @@
         box.classList.add('is-revealed');
         io.disconnect();
       }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
+
     io.observe(box);
   };
 
@@ -355,11 +363,13 @@
 
     const io = new IntersectionObserver(([entry]) => {
       // Стартуем, когда видно 40% сцены — эффект успевает прочитаться
+      // Порог 0.1 (было 0.4): сцена высокая, на мобильном 40% видимости
+      // могло не наступить никогда — и линии не соединялись
       if (entry.isIntersecting) {
         requestAnimationFrame(draw);
         io.disconnect();
       }
-    }, { threshold: 0.4 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     io.observe(stage);
   };
 
