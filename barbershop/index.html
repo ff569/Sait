@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#100f0d">
+
+  <!-- ============================================================
+       ОСТРИЁ — демо-лендинг барбершопа (кейс №2 для портфолио).
+       Тот же движок, что у NOCTUA: IntersectionObserver + CSS,
+       GSAP только на прелоадер/интро. Отличия: палитра «тёплый
+       чёрный + костяной + красный», hero-полоса барбершоп-стайла,
+       canvas с искрами от точки, карта визита вместо созвездия.
+       ============================================================ -->
+
+  <title>ОСТРИЁ — барбершоп · запись через бота за 15 секунд</title>
+  <meta name="description" content="Барбершоп ОСТРИЁ: стрижка, борода, опасная бритва. Онлайн-запись через Telegram-бота за 15 секунд, без звонков. 7 лет, 12 барберов, 4000 довольных голов.">
+  <meta name="author" content="ОСТРИЁ">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ОСТРИЁ — барбершоп. Запись за 15 секунд">
+  <meta property="og:description" content="Стрижка, борода, опасная бритва. Запись через Telegram-бота: выбрал барбера, время — и готово.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ОСТРИЁ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ОСТРИЁ — барбершоп. Запись за 15 секунд">
+  <meta name="twitter:description" content="Запись через Telegram-бота за 15 секунд. Без звонков и ожидания.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem('noctua-motion') === 'off') {
+        document.documentElement.classList.add('motion-off');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="preloader__letter">О</span><span class="preloader__letter">С</span><span class="preloader__letter">Т</span><span class="preloader__letter">Р</span><span class="preloader__letter">И</span><span class="preloader__letter">Ё</span>
+      </div>
+      <div class="preloader__meta">
+        <span class="preloader__status" id="preloader-status">точим лезвие…</span>
+        <span class="preloader__count" id="preloader-count">000</span>
+      </div>
+      <div class="preloader__bar"><span id="preloader-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="header" id="header">
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__logo" href="#hero" data-anchor>
+        <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20 L20 4 M15 4 L20 4 L20 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        ОСТРИЁ
+      </a>
+      <ul class="header__links">
+        <li><a href="#why" data-anchor>Почему мы</a></li>
+        <li><a href="#services" data-anchor>Услуги</a></li>
+        <li><a href="#visit" data-anchor>Как проходит</a></li>
+        <li><a href="#numbers" data-anchor>Цифры</a></li>
+      </ul>
+      <a class="btn btn--small header__cta" href="#book" data-anchor data-magnetic>
+        <span>Записаться</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <ul class="menu__list">
+        <li><a href="#why" data-anchor><span class="menu__num">01</span>Почему мы</a></li>
+        <li><a href="#services" data-anchor><span class="menu__num">02</span>Услуги</a></li>
+        <li><a href="#visit" data-anchor><span class="menu__num">03</span>Как проходит</a></li>
+        <li><a href="#numbers" data-anchor><span class="menu__num">04</span>Цифры</a></li>
+        <li><a href="#book" data-anchor><span class="menu__num">05</span>Запись</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">ежедневно 10:00–22:00 · без выходных</p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO: canvas-искры от точки + фирменная полоса барбершоп-стайла -->
+    <section class="hero" id="hero" aria-label="Барбершоп ОСТРИЁ">
+      <canvas class="hero__canvas" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__pole" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>сегодня свободно 6 окон · запись за 15 секунд</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span data-split>ОСТРЫЙ</span></span>
+          <span class="hero__line hero__line--indent"><span data-split>ВИД</span></span>
+        </h1>
+        <p class="hero__sub" id="hero-sub">Барбершоп для тех, кто не носит «стрижку как у всех».<br>Запись — через бота, без звонков.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--big" href="#book" data-anchor data-magnetic>
+            <span>Записаться в бот</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link-plain" href="#services" data-anchor>Цены и услуги →</a>
+        </div>
+      </div>
+
+      <div class="hero__hint" aria-hidden="true">
+        <span>листай — острее некуда</span>
+        <span class="hero__hint-line"></span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__chunk">стрижка · борода · опасная бритва · hot towel · фас · титз ·&nbsp;</span>
+        <span class="marquee__chunk">стрижка · борода · опасная бритва · hot towel · фас · титз ·&nbsp;</span>
+        <span class="marquee__chunk">стрижка · борода · опасная бритва · hot towel · фас · титз ·&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="manifest" id="why" aria-labelledby="manifest-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">01</span>
+        <h2 class="section-head__title" id="manifest-title">Почему к нам возвращаются</h2>
+      </div>
+      <p class="manifest__text" id="manifest-text">
+        Потому что здесь слушают. Барбер сначала спросит, как ты живёшь с этой
+        головой, — и только потом возьмёт машинку. Здесь не торгуются за
+        <em>пять минут</em>. Одна голова — один час — один мастер.
+      </p>
+    </section>
+
+    <section class="programs" id="services" aria-labelledby="services-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">02</span>
+        <h2 class="section-head__title">Услуги и цены</h2>
+        <p class="section-head__note">в стоимость входит виски и разговор, если захочешь</p>
+      </div>
+
+      <ul class="programs__grid">
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="44" r="7"/><circle cx="18" cy="20" r="7"/>
+              <path d="M23 26 L44 46 M23 38 L44 18"/>
+              <circle cx="47" cy="49" r="1.4"/><circle cx="47" cy="15" r="1.4"/>
+            </g>
+          </svg>
+          <span class="card__index">01</span>
+          <h3 class="card__title">Стрижка</h3>
+          <p class="card__text">Машинка, ножницы, бритва на виски. Моём и укладываем — выходишь готовым.</p>
+          <span class="card__meta">60 мин · 1 800 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 26 Q32 20 50 26"/>
+              <path d="M16 32 Q32 27 48 32"/>
+              <path d="M18 38 Q32 34 46 38"/>
+              <path d="M22 44 Q32 41 42 44"/>
+            </g>
+          </svg>
+          <span class="card__index">02</span>
+          <h3 class="card__title">Борода</h3>
+          <p class="card__text">Форма опасной бритвой, горячее полотенце, масло на выход. «Королевская».</p>
+          <span class="card__meta">45 мин · 1 200 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 48 L48 12"/>
+              <path d="M18 54 L54 18"/>
+              <path d="M44 8 L56 20 L52 24 L40 12 Z"/>
+            </g>
+          </svg>
+          <span class="card__index">03</span>
+          <h3 class="card__title">Комплекс</h3>
+          <p class="card__text">Стрижка + борода одним визитом. Час под чай, виски и хороший разговор.</p>
+          <span class="card__meta">90 мин · 2 600 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 40 L40 10 L52 22 L22 52 Z"/>
+              <path d="M10 40 L18 48"/>
+              <path d="M40 10 L34 4 L30 8 L36 14"/>
+            </g>
+          </svg>
+          <span class="card__index">04</span>
+          <h3 class="card__title">Опасная бритва</h3>
+          <p class="card__text">Гладкое бритьё с распариванием. Кожа как у младенца, нервы как у монаха.</p>
+          <span class="card__meta">40 мин · 1 500 ₽</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- КАРТА ВИЗИТА: маршрут прорисовывается при входе в экран -->
+    <section class="constellation" id="visit" aria-labelledby="visit-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">03</span>
+        <h2 class="section-head__title">Как проходит визит</h2>
+        <p class="section-head__note">четыре шага — и никакого ожидания в очереди</p>
+      </div>
+
+      <div class="constellation__stage" id="constellation-stage">
+        <svg class="constellation__svg" viewBox="0 0 1000 560" role="img" aria-label="Схема визита: запись через бота, выбор барбера, стрижка с чаем, оплата и следующая запись">
+          <g class="constellation__lines" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M100 440 C 250 380, 300 220, 460 200"/>
+            <path d="M460 200 C 620 180, 700 240, 780 340"/>
+            <path d="M780 340 C 820 400, 760 470, 620 480"/>
+            <path d="M620 480 C 450 495, 220 480, 100 440"/>
+          </g>
+          <g class="constellation__stars">
+            <circle cx="100" cy="440" r="8"/>
+            <circle cx="460" cy="200" r="9"/>
+            <circle cx="780" cy="340" r="8"/>
+            <circle cx="620" cy="480" r="8"/>
+          </g>
+          <text class="constellation__label" x="120" y="420">1 · бот: барбер и время</text>
+          <text class="constellation__label" x="380" y="180">2 · приехал, чай</text>
+          <text class="constellation__label" x="700" y="320">3 · час у мастера</text>
+          <text class="constellation__label" x="480" y="520">4 · оплата + след. визит</text>
+        </svg>
+        <p class="constellation__caption" data-reveal>
+          Запись живёт в Telegram-боте: выбираешь барбера и окно за 15 секунд,
+          получаешь напоминание за день и за час. Опоздал — бот предложит ближайшее
+          свободное время сам.
+        </p>
+      </div>
+    </section>
+
+    <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">04</span>
+        <h2 class="section-head__title">Цифры без прикрас</h2>
+      </div>
+      <dl class="numbers__grid">
+        <div class="number" data-reveal>
+          <dt class="number__label">лет режем в этом районе</dt>
+          <dd class="number__value"><span data-count="7">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">барберов в команде</dt>
+          <dd class="number__value"><span data-count="12">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">голов подшито за всё время</dt>
+          <dd class="number__value"><span data-count="4000">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">секунд занимает запись в боте</dt>
+          <dd class="number__value"><span data-count="15">0</span></dd>
+        </div>
+      </dl>
+      <blockquote class="numbers__quote" data-reveal>
+        <p>«Раньше ехал к своему мастеру через весь город. Теперь мой мастер — в двух кварталах, и записан я всегда».</p>
+        <cite>— Константин, комплекс №03, вторник</cite>
+      </blockquote>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <h2 class="book__title" id="book-title">
+        <span data-split>МАШИНКА ЖДЁТ.</span><br>
+        <span data-split>БОТ ЗНАЕТ ОКНО.</span>
+      </h2>
+      <p class="book__sub" data-reveal>Нажми — откроется бот. Барбер, время, подтверждение: 15 секунд, без звонков.</p>
+      <!-- Заменить href на реальную ссылку бота при продаже конкретному клиенту -->
+      <a class="btn btn--big btn--solid" href="https://t.me/utopia_demo_bot" target="_blank" rel="noopener" data-magnetic data-reveal>
+        <span>Записаться через бота</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="book__note" data-reveal>или позвони: +7 (000) 000-00-00 · ежедневно 10:00–22:00</p>
+    </section>
+
+    <footer class="footer" aria-label="Подвал сайта">
+      <div class="footer__row">
+        <p class="footer__brand">ОСТРИЁ</p>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#why" data-anchor>Почему мы</a>
+          <a href="#services" data-anchor>Услуги</a>
+          <a href="#book" data-anchor>Запись</a>
+        </nav>
+        <p class="footer__meta">демо-кейс · все адреса и цены вымышлены</p>
+      </div>
+      <p class="footer__legal">© 2025 ОСТРИЁ. Острое держим при себе. · Демо-лендинг для портфолио.</p>
+    </footer>
+
+  </main>
+
+  <button class="motion-toggle" id="motion-toggle" aria-pressed="true" title="Выключить анимации" aria-label="Включить или выключить анимации">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <script>
+    window.setTimeout(function () {
+      var pre = document.getElementById('preloader');
+      if (pre && !window.NOCTUA_READY) {
+        pre.classList.add('is-done');
+        document.body.classList.remove('is-locked');
+      }
+    }, 6000);
+  </script>
+</body>
+</html>
