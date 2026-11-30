@@ -68,26 +68,24 @@
 }
 .hero__pulse { animation: pulse 2.2s ease-in-out infinite, blink 2.2s ease-in-out infinite; }
 
-/* ---------- Доступность: полный покой по запросу системы ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-delay: 0s !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .js [data-reveal],
-  .js .manifest__text .word,
-  .js .constellation__stars circle {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .js .constellation__lines path { stroke-dashoffset: 0 !important; }
-  .grain { animation: none; }
-  .marquee__track { animation: none; }
-  .hero__hint-line { animation: none; }
-  .hero__pulse { animation: pulse 2.2s ease-in-out infinite; }
+/* ---------- Доступность: полный покой по явному выбору пользователя ----------
+   Кнопка-переключатель ставит html.motion-off и запоминает выбор в localStorage.
+   Системную prefers-reduced-motion не используем: на многих Android она включена
+   незаметно («Убрать анимации» в доступности) и незаслуженно убивала всю анимацию. */
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
 }
+html.motion-off .js [data-reveal],
+html.motion-off .js .manifest__text .word,
+html.motion-off .js .constellation__stars circle,
+html.motion-off.js [data-reveal],
+html.motion-off.js .manifest__text .word,
+html.motion-off.js .constellation__stars circle {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.motion-off .js .constellation__lines path,
+html.motion-off.js .constellation__lines path { stroke-dashoffset: 0 !important; }

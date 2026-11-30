@@ -30,8 +30,17 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
   <!-- Флаг «JS работает»: все скрытые стартовые состояния анимаций
-       действуют только при html.js — без JS контент полностью видим -->
-  <script>document.documentElement.classList.add('js');</script>
+       действуют только при html.js — без JS контент полностью видим.
+       Здесь же применяем выбор пользователя по анимациям до отрисовки,
+       чтобы не было «вспышки» контента. -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('noctua-motion') === 'off') {
+        document.documentElement.classList.add('motion-off');
+      }
+    } catch (e) {}
+  </script>
 
   <!-- Шрифты: Unbounded (дисплей, кириллица ✓) + Manrope (текст) + JetBrains Mono (лейблы) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,6 +75,14 @@
     <div class="cursor__dot"></div>
     <div class="cursor__ring"></div>
   </div>
+
+  <!-- Переключатель анимаций: если системная настройка телефона гасит движение
+       или хочется покоя — всё выключается одним тапом и запоминается -->
+  <button class="motion-toggle" id="motion-toggle" aria-pressed="true" title="Выключить анимации" aria-label="Включить или выключить анимации">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="currentColor"/>
+    </svg>
+  </button>
 
   <!-- Зерно поверх всего: SVG-turbulence в data-uri, дешёвый и без картинок -->
   <div class="grain" aria-hidden="true"></div>

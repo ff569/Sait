@@ -77,6 +77,25 @@ em { font-style: normal; color: var(--amber); }
 }
 .skip-link:focus { top: 16px; }
 
+/* ---------- 3a. Переключатель анимаций ---------- */
+.motion-toggle {
+  position: fixed;
+  right: calc(env(safe-area-inset-right) + 14px);
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  z-index: 85;
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--ink-line);
+  background: rgba(5, 7, 14, 0.8);
+  color: var(--amber);
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.3s var(--ease-out);
+}
+.motion-toggle svg { width: 20px; height: 20px; }
+.motion-toggle:hover { border-color: var(--amber); transform: rotate(20deg); }
+.motion-toggle[aria-pressed="false"] { color: var(--paper-dim); }
+
 /* ---------- 3. Зерно (grain) ---------- */
 /* feTurbulence в data-uri: анимировать не нужно — сама текстура «дрожит» вместе со скроллом */
 .grain {

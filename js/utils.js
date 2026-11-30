@@ -5,8 +5,13 @@
 
 const NOCTUA = window.NOCTUA || {};
 
-/* Системная настройка «меньше движения» — читаем один раз */
-NOCTUA.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Анимации отключаются ТОЛЬКО явным выбором пользователя (кнопка-переключатель).
+   Системную prefers-reduced-motion намеренно не учитываем: на многих Android
+   она включена незаметно для владельца («Убрать анимации» в доступности) —
+   и сайт зря лишается всей анимации. Выбор хранится в localStorage. */
+NOCTUA.reducedMotion = (() => {
+  try { return localStorage.getItem('noctua-motion') === 'off'; } catch (_) { return false; }
+})();
 
 /* Тач-устройство: курсор и магниты там не нужны */
 NOCTUA.isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;

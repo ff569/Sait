@@ -121,6 +121,24 @@
   };
 
   /* ============================================================
+     4b. ПЕРЕКЛЮЧАТЕЛЬ АНИМАЦИЙ: тап → сохранить выбор → перезагрузка.
+     Самый надёжный способ применить/снять все состояния разом.
+     ============================================================ */
+  const initMotionToggle = () => {
+    const btn = document.getElementById('motion-toggle');
+    if (!btn) return;
+    const off = document.documentElement.classList.contains('motion-off');
+    btn.setAttribute('aria-pressed', String(!off));
+    btn.setAttribute('title', off ? 'Включить анимации' : 'Выключить анимации');
+    btn.addEventListener('click', () => {
+      const willBeOff = !document.documentElement.classList.contains('motion-off');
+      document.documentElement.classList.toggle('motion-off', willBeOff);
+      try { localStorage.setItem('noctua-motion', willBeOff ? 'off' : 'on'); } catch (_) {}
+      window.location.reload();
+    });
+  };
+
+  /* ============================================================
      5. СТАРТ: ждём загрузку шрифтов, чтобы сплиттинг заголовков
      не «прыгнул» после подмены шрифта, затем анимации.
      Каждый инициализатор изолирован: сбой одного не рушит сайт.
@@ -135,6 +153,7 @@
     try { initHeader(); } catch (e) { console.warn('NOCTUA: header', e); }
     try { initMenu(); } catch (e) { console.warn('NOCTUA: menu', e); }
     try { initAnchors(); } catch (e) { console.warn('NOCTUA: anchors', e); }
+    try { initMotionToggle(); } catch (e) { console.warn('NOCTUA: motion toggle', e); }
     window.NOCTUA.closeMenu = closeMenu;
 
     try { await document.fonts.ready; } catch (_) { /* шрифты не критичны */ }
