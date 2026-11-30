@@ -95,6 +95,15 @@ em { font-style: normal; color: var(--amber); }
 .motion-toggle svg { width: 20px; height: 20px; }
 .motion-toggle:hover { border-color: var(--amber); transform: rotate(20deg); }
 .motion-toggle[aria-pressed="false"] { color: var(--paper-dim); }
+/* Выключенное состояние — перечёркнутая звезда, чтобы состояние было видно без подсказок */
+.motion-toggle[aria-pressed="false"]::after {
+  content: '';
+  position: absolute;
+  width: 28px; height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
 
 /* ---------- 3. Зерно (grain) ---------- */
 /* feTurbulence в data-uri: анимировать не нужно — сама текстура «дрожит» вместе со скроллом */
