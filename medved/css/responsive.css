@@ -12,13 +12,14 @@
     background: var(--ink-line);
   }
   .card { border: none; }
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .masters__grid { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
 }
 
 /* ---------- ≥ 900px: планшет альбомный / ноутбук ---------- */
 @media (min-width: 900px) {
   .header__links { display: flex; }
-  .header__cta { display: inline-flex; }
+  .header__phone { display: inline-block; }
   .burger { display: none; }
   .menu { display: none; }
 
@@ -30,9 +31,6 @@
 
   .numbers__grid { grid-template-columns: repeat(4, 1fr); }
 
-  .reviews__grid { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
-  .review:first-child { grid-column: 1 / -1; }
-
   .contacts__grid { grid-template-columns: 1fr 1.25fr; }
   .contacts__map iframe { height: clamp(320px, 34vw, 460px); }
 
@@ -42,9 +40,10 @@
   .footer__brand { font-size: clamp(3rem, 8vw, 7rem); }
 }
 
-/* ---------- ≥ 1200px: десктоп — 4 карточки в ряд, воздух ---------- */
+/* ---------- ≥ 1200px: десктоп — 5 услуг в ряд, воздух ---------- */
 @media (min-width: 1200px) {
-  .programs__grid { grid-template-columns: repeat(4, 1fr); }
+  .programs__grid { grid-template-columns: repeat(5, 1fr); }
+  .card:last-child:nth-child(odd) { grid-column: auto; }
   .manifest__text { max-width: 26ch; }
   .work { flex-basis: min(32vw, 380px); }
 }

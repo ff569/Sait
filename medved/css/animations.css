@@ -9,10 +9,10 @@
 /* ---------- Reveal: элементы «всплывают» при входе в экран ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(48px) scale(0.985);
+  transform: translateY(24px);
   transition:
-    opacity 1s var(--ease-out) var(--rd, 0s),
-    transform 1s var(--ease-out) var(--rd, 0s);
+    opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0s),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0s);
 }
 .js [data-reveal].is-revealed {
   opacity: 1;
@@ -23,10 +23,10 @@
 .js [data-split-chars] .char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.7em);
+  transform: translateY(0.35em);
   transition:
-    opacity 0.5s ease var(--cd, 0s),
-    transform 0.6s var(--ease-out) var(--cd, 0s);
+    opacity 0.8s ease var(--cd, 0s),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--cd, 0s);
 }
 .js [data-split-chars].is-revealed .char {
   opacity: 1;
@@ -34,19 +34,19 @@
 }
 
 /* Карточки: после ревила hover-подъём снова мгновенный */
-.js .card.is-revealed { transition: transform 0.5s var(--ease-out), background 0.4s var(--ease-out); }
+.js .card.is-revealed { transition: transform 0.6s var(--ease-out), background 0.5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .card.is-revealed:hover { transform: translateY(-6px) !important; }
+  .card.is-revealed:hover { transform: translateY(-4px) !important; }
 }
 
 /* ---------- Манифест: слова всплывают каскадом ---------- */
 .js .manifest__text .word {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.55em);
+  transform: translateY(0.3em);
   transition:
-    opacity 0.6s ease var(--wd, 0s),
-    transform 0.6s var(--ease-out) var(--wd, 0s);
+    opacity 0.9s ease var(--wd, 0s),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0s);
 }
 .js .manifest__text.is-revealed .word {
   opacity: 1;

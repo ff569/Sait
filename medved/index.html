@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/animations.css?v=2">
-  <link rel="stylesheet" href="css/responsive.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/animations.css?v=3">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
 
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
@@ -85,9 +85,7 @@
         <li><a href="#reviews" data-anchor>Отзывы</a></li>
         <li><a href="#contacts" data-anchor>Контакты</a></li>
       </ul>
-      <a class="btn btn--book btn--small header__cta" href="tel:+79283536212">
-        <span>Записаться</span>
-      </a>
+      <a class="header__phone" href="tel:+79283536212">+7 928 353-62-12</a>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span>
       </button>
@@ -102,9 +100,7 @@
         <li><a href="#masters" data-anchor><span class="menu__num">03</span>Мастера</a></li>
         <li><a href="#works" data-anchor><span class="menu__num">04</span>Работы</a></li>
         <li><a href="#reviews" data-anchor><span class="menu__num">05</span>Отзывы</a></li>
-        <li><a href="#claw" data-anchor><span class="menu__num">06</span>Бонус</a></li>
-        <li><a href="#contacts" data-anchor><span class="menu__num">07</span>Контакты</a></li>
-        <li><a href="#book" data-anchor><span class="menu__num">08</span>Запись</a></li>
+        <li><a href="#contacts" data-anchor><span class="menu__num">06</span>Контакты</a></li>
       </ul>
     </nav>
     <p class="menu__foot">Ставрополь · Тухачевского, 24/2 · 10:00–21:00</p>
@@ -130,7 +126,7 @@
         <p class="hero__sub" id="hero-sub">Твой стиль. Твои правила.<br>Место для тех, кто выбирает лучшее — рейтинг 4.9 и десятки отзывов это подтверждают.</p>
         <div class="hero__actions" id="hero-actions">
           <a class="btn btn--book btn--big" href="tel:+79283536212">
-            <span>Записаться онлайн</span>
+            <span>Записаться</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="link-plain" href="#services" data-anchor>Цены и услуги →</a>
@@ -186,11 +182,11 @@
       <div class="section-head" data-reveal>
         <span class="section-head__num">02</span>
         <h2 class="section-head__title" data-reveal data-split-chars>Услуги и цены</h2>
-        <p class="section-head__note">любая мужская стрижка — 600 ₽, без звёздочек и доплат</p>
+        <p class="section-head__note">наличные и карта · цены как на Яндекс.Картах</p>
       </div>
 
       <ul class="programs__grid">
-        <li class="card" data-tilt data-reveal>
+        <li class="card" data-reveal>
           <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="18" cy="44" r="7"/><circle cx="18" cy="20" r="7"/>
@@ -199,11 +195,22 @@
             </g>
           </svg>
           <span class="card__index">01</span>
-          <h3 class="card__title">Стрижка</h3>
-          <p class="card__text">Машинка, ножницы, бритва на виски. Моем и укладываем — выходишь готовым. Любая мужская — 600 ₽.</p>
-          <span class="card__meta">60 мин · от 600 ₽</span>
+          <h3 class="card__title">Мужская стрижка</h3>
+          <p class="card__text">машинкой — 300 ₽</p>
+          <span class="card__meta">600 ₽</span>
         </li>
-        <li class="card" data-tilt data-reveal>
+        <li class="card" data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="20" r="8"/>
+              <path d="M20 50 Q22 34 32 34 Q42 34 44 50"/>
+            </g>
+          </svg>
+          <span class="card__index">02</span>
+          <h3 class="card__title">Детская стрижка</h3>
+          <span class="card__meta">600 ₽</span>
+        </li>
+        <li class="card" data-reveal>
           <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 26 Q32 20 50 26"/>
@@ -212,34 +219,35 @@
               <path d="M22 44 Q32 41 42 44"/>
             </g>
           </svg>
-          <span class="card__index">02</span>
-          <h3 class="card__title">Борода</h3>
-          <p class="card__text">Форма опасной бритвой, горячее полотенце, масло на выход. Уходишь с идеально очерченной челюстью.</p>
-          <span class="card__meta">45 мин · 500 ₽</span>
-        </li>
-        <li class="card" data-tilt data-reveal>
-          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
-            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 48 L48 12"/>
-              <path d="M18 54 L54 18"/>
-              <path d="M44 8 L56 20 L52 24 L40 12 Z"/>
-            </g>
-          </svg>
           <span class="card__index">03</span>
-          <h3 class="card__title">Комплекс</h3>
-          <p class="card__text">Стрижка + борода одним визитом. Час у мастера, виски и хороший разговор — выгоднее на 100 ₽.</p>
-          <span class="card__meta">90 мин · 1000 ₽</span>
+          <h3 class="card__title">Моделирование бороды</h3>
+          <span class="card__meta">400 ₽</span>
         </li>
-        <li class="card" data-tilt data-reveal>
+        <li class="card" data-reveal>
           <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
             <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10h20v16H22z M18 26h28v8H18z M32 34v12 M23 46h18 M20 52h24"/>
+              <circle cx="32" cy="22" r="10"/>
+              <path d="M22 48 Q24 36 32 36 Q40 36 42 48"/>
+              <path d="M26 22 Q32 28 38 22"/>
             </g>
           </svg>
           <span class="card__index">04</span>
-          <h3 class="card__title">Уход</h3>
-          <p class="card__text">Горячее полотенце, тонизирование, укладка средствами барберинга. Финальный штрих к образу.</p>
-          <span class="card__meta">20 мин · от 300 ₽</span>
+          <h3 class="card__title">Камуфляж головы</h3>
+          <span class="card__meta">700 ₽</span>
+        </li>
+        <li class="card" data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 26 Q32 20 50 26"/>
+              <path d="M16 32 Q32 27 48 32"/>
+              <path d="M18 38 Q32 34 46 38"/>
+              <path d="M22 44 Q32 41 42 44"/>
+              <path d="M28 52 Q32 55 36 52"/>
+            </g>
+          </svg>
+          <span class="card__index">05</span>
+          <h3 class="card__title">Камуфляж бороды</h3>
+          <span class="card__meta">700 ₽</span>
         </li>
       </ul>
     </section>
@@ -258,7 +266,7 @@
           </div>
           <div class="master__info">
             <h3 class="master__name">Артём</h3>
-            <p class="master__role">топ-барбер · фейды, бороды</p>
+            <p class="master__role">барбер</p>
           </div>
         </li>
         <li class="master" data-reveal>
@@ -267,7 +275,7 @@
           </div>
           <div class="master__info">
             <h3 class="master__name">Александр</h3>
-            <p class="master__role">владелец · классика и стрижки «как у всех, только лучше»</p>
+            <p class="master__role">владелец</p>
           </div>
         </li>
       </ul>
@@ -278,7 +286,7 @@
       <div class="section-head" data-reveal>
         <span class="section-head__num">04</span>
         <h2 class="section-head__title" data-reveal data-split-chars id="works-title">Свежие работы</h2>
-        <p class="section-head__note">листай вбок — стрижки этой недели</p>
+        <p class="section-head__note">листай вбок</p>
       </div>
       <div class="works__viewport" data-reveal>
         <ul class="works__track" tabindex="0" aria-label="Галерея работ, листается свайпом вбок">
@@ -287,36 +295,12 @@
               <img src="assets/work1.jpg" alt="Мужская стрижка — работа мастера Медведя" loading="lazy" data-photo>
             </div>
             <span class="work__num">01</span>
-            <div class="work__label">
-              <h3 class="work__name">Фейд</h3>
-              <p class="work__meta">машинка + ножницы · 45 мин</p>
-            </div>
           </li>
           <li class="work work--photo">
             <div class="ph work__photo">
               <img src="assets/work2.jpg" alt="Мужская стрижка с укладкой — работа мастера Медведя" loading="lazy" data-photo>
             </div>
             <span class="work__num">02</span>
-            <div class="work__label">
-              <h3 class="work__name">Тяжёлый топ</h3>
-              <p class="work__meta">ножницы + укладка · 40 мин</p>
-            </div>
-          </li>
-          <li class="work" style="--w1:#2a2410; --w2:#151207;">
-            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M14 26 Q32 20 50 26 M16 32 Q32 27 48 32 M18 38 Q32 34 46 38 M22 44 Q32 41 42 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="work__num">03</span>
-            <div class="work__label">
-              <h3 class="work__name">Борода по форме</h3>
-              <p class="work__meta">опасная бритва · 30 мин</p>
-            </div>
-          </li>
-          <li class="work" style="--w1:#241f14; --w2:#12100a;">
-            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M12 44L44 12l7 7-32 32z M12 44l-5 11 11-5 M40 16l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="work__num">04</span>
-            <div class="work__label">
-              <h3 class="work__name">Опасная бритва</h3>
-              <p class="work__meta">полотенце + бритва · 60 мин</p>
-            </div>
           </li>
         </ul>
         <div class="works__bar" aria-hidden="true"><span class="works__fill"></span></div>
@@ -328,58 +312,20 @@
       <div class="section-head" data-reveal>
         <span class="section-head__num">05</span>
         <h2 class="section-head__title" data-reveal data-split-chars id="reviews-title">Нам доверяют</h2>
-        <p class="section-head__note">реальные отзывы из Яндекс.Карт и рекламы Медведя</p>
+        <p class="section-head__note">рейтинг 4.9 · скриншоты из Яндекс.Карт</p>
       </div>
-      <ul class="reviews__grid">
-        <li class="review" data-reveal>
-          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
-          <blockquote class="review__text">Сервис 10/10. Мастер 100/10. Обстановка 10/10.</blockquote>
-          <cite class="review__author">— из рекламы Медведя</cite>
-        </li>
-        <li class="review" data-reveal>
-          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
-          <blockquote class="review__text">Мастер внимательно выслушал пожелания и предложил несколько интересных вариантов стрижки. Рекомендую.</blockquote>
-          <cite class="review__author">— Яндекс.Карты</cite>
-        </li>
-        <li class="review" data-reveal>
-          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
-          <blockquote class="review__text">Всё круто, хожу уже почти год в этот барбершоп.</blockquote>
-          <cite class="review__author">— Яндекс.Карты</cite>
-        </li>
-        <li class="review" data-reveal>
-          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
-          <blockquote class="review__text">Отличный барбершоп! Приятная атмосфера, профессиональные барберы.</blockquote>
-          <cite class="review__author">— Яндекс.Карты</cite>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ЗОЛОТАЯ ФОЛЬГА: scratch-off — счищаешь фольгу пальцем, забираешь скидку.
-         Уникальный интерактив кейса: тактильная механика «как когтем по фольге». -->
-    <section class="claw" id="claw" aria-labelledby="claw-title">
-      <div class="section-head" data-reveal>
-        <span class="section-head__num">06</span>
-        <h2 class="section-head__title" data-reveal data-split-chars id="claw-title">Секрет под фольгой</h2>
-        <p class="section-head__note">проведи пальцем, как когтем медведя</p>
-      </div>
-      <div class="blade__card" data-reveal>
-        <div class="blade__prize">
-          <p class="blade__kicker">−10% на первый визит</p>
-          <p class="blade__text">Под фольгой был код. Назови его мастеру — скидка уже ждёт.</p>
-          <p class="blade__code" aria-label="Промокод Медведь минус 10">МЕДВЕДЬ&middot;10</p>
-          <a class="btn btn--book" href="tel:+79283536212" data-magnetic>
-            <span>Записаться и назвать код</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-        <canvas class="blade__foil" aria-hidden="true"></canvas>
+      <div class="reviews__shots" data-reveal>
+        <img src="assets/scrin1.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
+        <img src="assets/scrin2.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
+        <img src="assets/scrin3.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
+        <img src="assets/scrin4.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
       </div>
     </section>
 
     <!-- КОНТАКТЫ: адрес, телефон, часы + карта Яндекса (lazy) -->
     <section class="contacts" id="contacts" aria-labelledby="contacts-title">
       <div class="section-head" data-reveal>
-        <span class="section-head__num">07</span>
+        <span class="section-head__num">06</span>
         <h2 class="section-head__title" data-reveal data-split-chars id="contacts-title">Найти берлогу</h2>
         <p class="section-head__note">цокольный этаж — ищи вывеску с медведем</p>
       </div>
@@ -400,7 +346,7 @@
             </div>
             <div class="contacts__row">
               <dt>Запись</dt>
-              <dd>онлайн и по телефону —<br>без ожидания в очереди</dd>
+              <dd>по телефону —<br>без ожидания в очереди</dd>
             </div>
           </dl>
           <a class="link-plain" href="https://yandex.ru/maps/?text=%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%83%D1%85%D0%B0%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2024/2" target="_blank" rel="noopener">Построить маршрут →</a>
@@ -421,12 +367,9 @@
         <span data-split>Кресло ждёт.</span><br>
         <span data-split>Медведь не кусается.</span>
       </h2>
-      <p class="book__sub" data-reveal>Позвони или нажми — запишем на ближайшее окно. Без ожидания и лишних вопросов.</p>
-      <a class="btn btn--book btn--big" href="tel:+79283536212" data-magnetic data-reveal>
-        <span>Записаться онлайн</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <p class="book__note" data-reveal>или позвони: +7 928 353-62-12 · ежедневно 10:00–21:00</p>
+      <p class="book__sub" data-reveal>Нажми на номер — запишем на ближайшее окно. Без ожидания и лишних вопросов.</p>
+      <a class="book__phone" href="tel:+79283536212" data-reveal>+7 928 353-62-12</a>
+      <p class="book__note" data-reveal>ежедневно 10:00–21:00 · Тухачевского, 24/2</p>
     </section>
 
     <footer class="footer" aria-label="Подвал сайта">
@@ -457,11 +400,11 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/utils.js?v=2"></script>
-  <script defer src="js/animations.js?v=2"></script>
-  <script defer src="js/interactions.js?v=2"></script>
-  <script defer src="js/main.js?v=2"></script>
-  <script defer src="js/extras.js?v=2"></script>
+  <script defer src="js/utils.js?v=3"></script>
+  <script defer src="js/animations.js?v=3"></script>
+  <script defer src="js/interactions.js?v=3"></script>
+  <script defer src="js/main.js?v=3"></script>
+  <script defer src="js/extras.js?v=3"></script>
 
   <script>
     window.setTimeout(function () {
