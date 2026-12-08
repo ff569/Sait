@@ -8,6 +8,7 @@
    3. ФОТО — graceful fallback: битый <img data-photo> → золотая заглушка .ph.
    4. MEASURED-MOTION — измеренная кривая t→c (таблица + smoothstep) вместо
       безликого ease: медленный старт, рывок в середине, мягкая посадка.
+   5. ОТЗЫВЫ — карусель цитат с Яндекс.Карт (тексты дословно из scrin1-4.jpg).
 
    Правила движка соблюдены: каждый init в safe(), reducedMotion — из
    NOCTUA (localStorage), при motion-off интерактивы деградируют в контент.
@@ -180,11 +181,64 @@
     });
   };
 
+  /* ------------------------------------------------------------
+     5. ОТЗЫВЫ — карусель цитат с Яндекс.Карт. Тексты взяты ДОСЛОВНО
+     из скриншотов (assets/scrin1-4.jpg), ничего не придумано.
+     Смена: fade 0.45s через .is-swapping, reducedMotion — мгновенно.
+     ------------------------------------------------------------ */
+  const REVIEWS = [
+    { text: 'Спасибо. Быстро и качественно, вежливое общение, рекомендую', date: 'ноябрь 2026' },
+    { text: 'Отличный барбершоп, хорошая атмосфера', date: 'сентябрь 2026' },
+    { text: 'Хорошая парикмахерская, уютно, стильно. Парикмахер Юлия, постригла очень хорошо, учла все предпочтения. Советую', date: 'октябрь 2026' },
+    { text: 'Уже не первый раз подстригаю сына здесь, подтянулся супруг в это место 👍 все супер 👍', date: 'октябрь 2026' }
+  ];
+
+  const initReviews = () => {
+    const box = $('.review');
+    const quote = $('#review-quote');
+    const date = $('#review-date');
+    const count = $('#review-count');
+    const prev = $('#review-prev');
+    const next = $('#review-next');
+    if (!box || !quote || !date || !count || !prev || !next) return;
+    let index = 0;
+    let busy = false;
+    const pad = (n) => String(n + 1).padStart(2, '0');
+    const render = (i) => {
+      quote.textContent = REVIEWS[i].text;
+      date.textContent = REVIEWS[i].date;
+      count.textContent = `${pad(i)} / ${pad(REVIEWS.length - 1)}`;
+    };
+    const swap = (step) => {
+      if (busy) return;
+      const target = (index + step + REVIEWS.length) % REVIEWS.length;
+      if (target === index) return;
+      busy = true;
+      if (N.reducedMotion) {
+        index = target;
+        render(index);
+        busy = false;
+        return;
+      }
+      box.classList.add('is-swapping');
+      setTimeout(() => {
+        index = target;
+        render(index);
+        box.classList.remove('is-swapping');
+        setTimeout(() => { busy = false; }, 460);
+      }, 460);
+    };
+    prev.addEventListener('click', () => swap(-1));
+    next.addEventListener('click', () => swap(1));
+    render(0);
+  };
+
   /* ---------- СТАРТ ---------- */
   const boot = () => {
     safe('paw', initPaw);
     safe('copyphone', initCopyPhone);
     safe('works', initWorks);
+    safe('reviews', initReviews);
     safe('photofallback', initPhotoFallback);
   };
 

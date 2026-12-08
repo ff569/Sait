@@ -67,6 +67,12 @@
   }
 }
 
+/* ---------- Мобильные: карусель отзывов ---------- */
+@media (max-width: 560px) {
+  .review__arrow { width: 44px; height: 44px; font-size: 1rem; }
+  .review__nav { gap: 0.9rem; }
+}
+
 /* ---------- Очень маленькие экраны (≤ 360px) ---------- */
 @media (max-width: 360px) {
   .paw-btn { padding: 1.1em 1.6em; }

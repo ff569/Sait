@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <link rel="stylesheet" href="css/animations.css?v=8">
-  <link rel="stylesheet" href="css/responsive.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/animations.css?v=9">
+  <link rel="stylesheet" href="css/responsive.css?v=9">
 
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
@@ -317,9 +317,19 @@
       <div class="section-head" data-reveal>
         <span class="section-head__num">05</span>
         <h2 class="section-head__title" data-reveal data-split-chars id="reviews-title">Нам доверяют</h2>
-        <p class="section-head__note">рейтинг 4.9 · скриншоты из Яндекс.Карт</p>
+        <p class="section-head__note">4.9 из 5 · 77 оценок на Яндекс.Картах · <a class="link-plain" href="https://yandex.ru/maps/org/barbershop_medved/1782705229/" target="_blank" rel="noopener">прочитайте любой</a></p>
       </div>
-      <div class="reviews__shots" data-reveal>
+      <figure class="review" data-reveal aria-live="polite">
+        <div class="review__stars" aria-hidden="true">★★★★★</div>
+        <blockquote class="review__quote" id="review-quote">Спасибо. Быстро и качественно, вежливое общение, рекомендую</blockquote>
+        <figcaption class="review__meta"><span id="review-date">ноябрь 2026</span> · отзыв с Яндекс.Карт</figcaption>
+        <div class="review__nav">
+          <button type="button" class="review__arrow" id="review-prev" aria-label="Предыдущий отзыв">←</button>
+          <span class="review__count" id="review-count">01 / 04</span>
+          <button type="button" class="review__arrow" id="review-next" aria-label="Следующий отзыв">→</button>
+        </div>
+      </figure>
+      <div class="reviews__shots" data-reveal aria-label="Скриншоты отзывов">
         <img src="assets/scrin1.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
         <img src="assets/scrin2.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
         <img src="assets/scrin3.jpg" alt="Скриншот отзыва из Яндекс.Карт" loading="lazy">
@@ -405,13 +415,13 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/utils.js?v=8"></script>
-  <script defer src="js/animations.js?v=8"></script>
+  <script defer src="js/utils.js?v=9"></script>
+  <script defer src="js/animations.js?v=9"></script>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="js/interactions.js?v=8"></script>
-  <script defer src="js/main.js?v=8"></script>
-  <script defer src="js/extras.js?v=8"></script>
+  <script defer src="js/interactions.js?v=9"></script>
+  <script defer src="js/main.js?v=9"></script>
+  <script defer src="js/extras.js?v=9"></script>
 
   <script>
     window.setTimeout(function () {
