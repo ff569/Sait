@@ -2,7 +2,8 @@
    МЕДВЕДЬ — extras.js (уникальные интерактивы кейса, которых нет в движке)
    Подключается ПОСЛЕ main.js; работает поверх общего движка.
 
-   1. КОГОТЬ — scratch-off: палец счещает canvas-фольгу, под ней промокод.
+   1. ЛАПА — «погладить медведя»: счётчик (localStorage) + золотые отпечатки;
+      копирование номера телефона с тостом.
    2. РАБОТЫ — горизонтальный scroll-snap + прогресс-бар прокрутки.
    3. ФОТО — graceful fallback: битый <img data-photo> → золотая заглушка .ph.
    4. MEASURED-MOTION — измеренная кривая t→c (таблица + smoothstep) вместо
@@ -56,114 +57,85 @@
   };
 
   /* ------------------------------------------------------------
-     1. КОГОТЬ — scratch-off
-     Фольга красится только когда секция доехала до экрана.
-     Считаем % счищенного по сетке alpha-канала; >55% — вскрываем.
+     1. ЛАПА — «погладить медведя»: счётчик в localStorage,
+        золотой отпечаток лапы в случайном месте hero.
      ------------------------------------------------------------ */
-  const initClaw = () => {
-    const card = $('.blade__card');
-    const canvas = $('.blade__foil');
-    if (!card || !canvas) return;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return;
+  const PAWS_KEY = 'medved-paws';
 
-    const reveal = () => {
-      card.classList.add('is-open');
-      canvas.style.pointerEvents = 'none';
-      /* Вскрытие по measured-кривой: промокод не «прыгает», а мягко
-         вырастает — медленный старт, рывок, посадка */
-      const code = $('.blade__code', card);
-      if (code && !N.reducedMotion) {
-        playMeasured(code, 650, (el, c) => {
-          el.style.opacity = String(c);
-          el.style.transform = `scale(${(0.9 + c * 0.1).toFixed(4)})`;
-        });
-      }
-    };
-
-    if (N.reducedMotion || !('IntersectionObserver' in window)) {
-      reveal();
-      canvas.remove();
-      return;
-    }
-
-    const paintFoil = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#1c1913');
-      g.addColorStop(0.5, '#2a2412');
-      g.addColorStop(1, '#161310');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
-      ctx.lineWidth = 1;
-      for (let x = -h; x < w; x += 9) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + h, h);
-        ctx.stroke();
-      }
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(242, 237, 227, 0.65)';
-      ctx.font = `600 ${Math.max(12, Math.min(15, w * 0.032))}px Oswald, sans-serif`;
-      ctx.fillText('ПРОВЕДИ КОГТЕМ', w / 2, h / 2 - 8);
-      ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
-      ctx.fillText('↓', w / 2, h / 2 + 18);
-    };
-
-    let scratching = false;
-    let strokes = 0;
-    const scratch = (e) => {
-      const r = canvas.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(x, y, 26, 0, Math.PI * 2);
-      ctx.fill();
-      strokes += 1;
-      if (strokes % 12 === 0) check();
-    };
-
-    const check = () => {
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      const step = Math.max(16, Math.round(canvas.width / 40));
-      let clear = 0;
-      let total = 0;
-      for (let y = 0; y < canvas.height; y += step) {
-        for (let x = 0; x < canvas.width; x += step) {
-          total += 1;
-          if (data[(y * canvas.width + x) * 4 + 3] < 100) clear += 1;
-        }
-      }
-      if (clear / Math.max(total, 1) > 0.55) reveal();
-    };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      scratching = true;
-      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-      scratch(e);
-    });
-    canvas.addEventListener('pointermove', (e) => { if (scratching) scratch(e); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => {
-      canvas.addEventListener(type, () => { scratching = false; });
-    });
-
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      paintFoil();
-      io.disconnect();
-    }, { threshold: 0.15 });
-    io.observe(card);
+  const pawWord = (n) => {
+    const d10 = n % 10; const d100 = n % 100;
+    if (d10 === 1 && d100 !== 11) return 'раз';
+    if (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) return 'раза';
+    return 'раз';
   };
+
+  const PAW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:100%;height:100%">'
+    + '<circle cx="7" cy="7" r="2.4" fill="currentColor"/>'
+    + '<circle cx="12" cy="5.4" r="2.4" fill="currentColor"/>'
+    + '<circle cx="17" cy="7" r="2.4" fill="currentColor"/>'
+    + '<path d="M12 10c-3.6 0-6.2 2.6-6.2 5.6 0 2.4 2 3.8 6.2 3.8s6.2-1.4 6.2-3.8C18.2 12.6 15.6 10 12 10z" fill="currentColor"/>'
+    + '</svg>';
+
+  const showPawCount = (n) => {
+    const note = $('#paw-note');
+    if (!note) return;
+    note.textContent = 'медведя погладили: ' + n + ' ' + pawWord(n);
+    note.hidden = false;
+  };
+
+  const spawnPawPrint = (hero) => {
+    const print = document.createElement('span');
+    print.className = 'paw-print';
+    print.style.setProperty('--rot', String(Math.round(Math.random() * 48 - 24)) + 'deg');
+    print.style.left = (8 + Math.random() * 78) + '%';
+    print.style.top = (12 + Math.random() * 70) + '%';
+    print.innerHTML = PAW_SVG;
+    hero.appendChild(print);
+    print.addEventListener('animationend', () => print.remove(), { once: true });
+  };
+
+  const initPaw = () => {
+    const btn = $('#paw-btn');
+    const hero = $('#hero');
+    if (!btn || !hero) return;
+    const saved = Number(localStorage.getItem(PAWS_KEY) || '0');
+    if (saved > 0) showPawCount(saved);
+    btn.addEventListener('click', () => {
+      const n = Number(localStorage.getItem(PAWS_KEY) || '0') + 1;
+      localStorage.setItem(PAWS_KEY, String(n));
+      showPawCount(n);
+      btn.classList.remove('is-patted');
+      void btn.offsetWidth;
+      btn.classList.add('is-patted');
+      if (!N.reducedMotion) spawnPawPrint(hero);
+    });
+  };
+
+  /* ------------------------------------------------------------
+     1b. КОПИРОВАНИЕ НОМЕРА — буфер обмена + тост-плашка.
+     ------------------------------------------------------------ */
+  const initCopyPhone = () => {
+    const btn = $('#copy-phone');
+    const toast = $('#toast');
+    if (!btn || !toast) return;
+    let timer = 0;
+    const show = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('is-shown');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('is-shown'), 2200);
+    };
+    btn.addEventListener('click', async () => {
+      const phone = btn.dataset.phone || '';
+      try {
+        await navigator.clipboard.writeText(phone);
+        show('номер в буфере — медведь ждёт звонка');
+      } catch (err) {
+        show(phone);
+      }
+    });
+  };
+
 
   /* ------------------------------------------------------------
      2. РАБОТЫ — прогресс-бар горизонтальной прокрутки
@@ -210,7 +182,8 @@
 
   /* ---------- СТАРТ ---------- */
   const boot = () => {
-    safe('claw', initClaw);
+    safe('paw', initPaw);
+    safe('copyphone', initCopyPhone);
     safe('works', initWorks);
     safe('photofallback', initPhotoFallback);
   };

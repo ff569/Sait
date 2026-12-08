@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/animations.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/animations.css?v=4">
+  <link rel="stylesheet" href="css/responsive.css?v=4">
 
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
@@ -125,12 +125,17 @@
         </h1>
         <p class="hero__sub" id="hero-sub">Твой стиль. Твои правила.<br>Место для тех, кто выбирает лучшее — рейтинг 4.9 и десятки отзывов это подтверждают.</p>
         <div class="hero__actions" id="hero-actions">
-          <a class="btn btn--book btn--big" href="tel:+79283536212">
-            <span>Записаться</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <button class="paw-btn" id="paw-btn" type="button">
+            <svg class="paw-btn__paw" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="7" r="2.4" fill="currentColor"/><circle cx="12" cy="5.4" r="2.4" fill="currentColor"/><circle cx="17" cy="7" r="2.4" fill="currentColor"/>
+              <path d="M12 10c-3.6 0-6.2 2.6-6.2 5.6 0 2.4 2 3.8 6.2 3.8s6.2-1.4 6.2-3.8C18.2 12.6 15.6 10 12 10z" fill="currentColor"/>
+            </svg>
+            <span>Погладить медведя</span>
+          </button>
+          <button class="copy-phone" id="copy-phone" type="button" data-phone="+7 928 353-62-12">скопировать номер</button>
           <a class="link-plain" href="#services" data-anchor>Цены и услуги →</a>
         </div>
+        <p class="paw-note" id="paw-note" hidden></p>
       </div>
 
       <div class="hero__hint" data-speed="0.55" aria-hidden="true">
@@ -400,11 +405,13 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/utils.js?v=3"></script>
-  <script defer src="js/animations.js?v=3"></script>
-  <script defer src="js/interactions.js?v=3"></script>
-  <script defer src="js/main.js?v=3"></script>
-  <script defer src="js/extras.js?v=3"></script>
+  <script defer src="js/utils.js?v=4"></script>
+  <script defer src="js/animations.js?v=4"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/interactions.js?v=4"></script>
+  <script defer src="js/main.js?v=4"></script>
+  <script defer src="js/extras.js?v=4"></script>
 
   <script>
     window.setTimeout(function () {
