@@ -643,6 +643,7 @@ section { padding-inline: var(--gutter); }
 .contacts__row dd a:hover { color: var(--paper); border-color: var(--paper); }
 .contacts__info .link-plain { display: inline-block; margin-top: 1.6rem; }
 .contacts__map {
+  position: relative;
   border: 1px solid var(--ink-line);
   overflow: hidden;
 }
@@ -651,6 +652,36 @@ section { padding-inline: var(--gutter); }
   height: clamp(280px, 60vw, 420px);
   border: 0;
   filter: grayscale(1) invert(0.9) hue-rotate(180deg) brightness(0.9);
+}
+.map-pin {
+  position: absolute; z-index: 2;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -90%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.map-pin__dot {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  border: 1px solid var(--gold); border-radius: 100px;
+  background: var(--ink-soft);
+  color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.55);
+}
+.map-pin__dot svg { width: 26px; height: 26px; }
+.map-pin__label {
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--ink-line); border-radius: 100px;
+  background: var(--ink-soft);
+  color: var(--paper);
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .map-pin__label { font-size: 0.6rem; }
+  .map-pin__dot { width: 44px; height: 44px; }
+  .map-pin__dot svg { width: 22px; height: 22px; }
 }
 
 /* ---------- 19. CTA — ЗОЛОТОЙ ВЗРЫВ: единственный хроматический блок ---------- */
