@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- ============================================================
+       МЕДВЕДЬ — барбершоп, Ставрополь (ул. Тухачевского, 24/2).
+       Тот же движок, что у NOCTUA/ОСТРИЁ: IntersectionObserver + CSS,
+       GSAP только на прелоадер/интро. Палитра «чёрный + золото»,
+       зелёный — только у кнопки записи. Фото клиента в assets/.
+       ============================================================ -->
+
+  <title>МЕДВЕДЬ — барбершоп в Ставрополе · Твой стиль. Твои правила.</title>
+  <meta name="description" content="Барбершоп Медведь в Ставрополе: любая мужская стрижка за 600 ₽, борода — 500 ₽, комплекс — 1000 ₽. Рейтинг 4.9, десятки отзывов. ул. Тухачевского, 24/2, ежедневно 10:00–21:00.">
+  <meta name="author" content="Барбершоп Медведь">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="МЕДВЕДЬ — барбершоп в Ставрополе">
+  <meta property="og:description" content="Твой стиль. Твои правила. Любая мужская стрижка за 600 ₽. Ставрополь, ул. Тухачевского, 24/2, ежедневно 10:00–21:00.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="МЕДВЕДЬ">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem('noctua-motion') === 'off') {
+        document.documentElement.classList.add('motion-off');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/animations.css?v=1">
+  <link rel="stylesheet" href="css/responsive.css?v=1">
+
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="preloader__letter">М</span><span class="preloader__letter">Е</span><span class="preloader__letter">Д</span><span class="preloader__letter">В</span><span class="preloader__letter">Е</span><span class="preloader__letter">Д</span><span class="preloader__letter">Ь</span>
+      </div>
+      <div class="preloader__meta">
+        <span class="preloader__status" id="preloader-status">будим медведя…</span>
+        <span class="preloader__count" id="preloader-count">000</span>
+      </div>
+      <div class="preloader__bar"><span id="preloader-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="header" id="header">
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__logo" href="#hero" data-anchor>
+        <svg class="header__paw" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="7" cy="7" r="2.4" fill="currentColor"/>
+          <circle cx="12" cy="5.4" r="2.4" fill="currentColor"/>
+          <circle cx="17" cy="7" r="2.4" fill="currentColor"/>
+          <path d="M12 10c-3.6 0-6.2 2.6-6.2 5.6 0 2.4 2 3.8 6.2 3.8s6.2-1.4 6.2-3.8C18.2 12.6 15.6 10 12 10z" fill="currentColor"/>
+        </svg>
+        МЕДВЕДЬ
+      </a>
+      <ul class="header__links">
+        <li><a href="#about" data-anchor>О нас</a></li>
+        <li><a href="#services" data-anchor>Услуги</a></li>
+        <li><a href="#masters" data-anchor>Мастера</a></li>
+        <li><a href="#works" data-anchor>Работы</a></li>
+        <li><a href="#reviews" data-anchor>Отзывы</a></li>
+        <li><a href="#contacts" data-anchor>Контакты</a></li>
+      </ul>
+      <a class="btn btn--book btn--small header__cta" href="tel:+79283536212">
+        <span>Записаться</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <ul class="menu__list">
+        <li><a href="#about" data-anchor><span class="menu__num">01</span>О нас</a></li>
+        <li><a href="#services" data-anchor><span class="menu__num">02</span>Услуги</a></li>
+        <li><a href="#masters" data-anchor><span class="menu__num">03</span>Мастера</a></li>
+        <li><a href="#works" data-anchor><span class="menu__num">04</span>Работы</a></li>
+        <li><a href="#reviews" data-anchor><span class="menu__num">05</span>Отзывы</a></li>
+        <li><a href="#claw" data-anchor><span class="menu__num">06</span>Бонус</a></li>
+        <li><a href="#contacts" data-anchor><span class="menu__num">07</span>Контакты</a></li>
+        <li><a href="#book" data-anchor><span class="menu__num">08</span>Запись</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">Ставрополь · Тухачевского, 24/2 · 10:00–21:00</p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO: фото зала с затемнением + золотые искры + параллакс-иерархия -->
+    <section class="hero" id="hero" aria-label="Барбершоп Медведь, Ставрополь">
+      <div class="hero__photo" data-speed="0.15" aria-hidden="true">
+        <img src="assets/interior1.jpg" alt="" loading="eager" fetchpriority="high">
+      </div>
+      <canvas class="hero__canvas" id="starfield" aria-hidden="true"></canvas>
+      <!-- Параллакс-иерархия (урок MotionSites): контент 0.40, виньетка 0.30, фото 0.15 -->
+      <div class="hero__vignette" data-speed="0.3" aria-hidden="true"></div>
+
+      <div class="hero__content" data-speed="0.4">
+        <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>Ставрополь · ул. Тухачевского, 24/2 · 10:00–21:00</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span data-split>Медведь</span></span>
+          <span class="hero__line hero__line--indent"><span data-split>барбершоп</span></span>
+        </h1>
+        <p class="hero__sub" id="hero-sub">Твой стиль. Твои правила.<br>Место для тех, кто выбирает лучшее — рейтинг 4.9 и десятки отзывов это подтверждают.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--book btn--big" href="tel:+79283536212">
+            <span>Записаться онлайн</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link-plain" href="#services" data-anchor>Цены и услуги →</a>
+        </div>
+      </div>
+
+      <div class="hero__hint" data-speed="0.55" aria-hidden="true">
+        <span>листай — медведь не кусается</span>
+        <span class="hero__hint-line"></span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__chunk">стрижка 600 ₽ · борода · комплекс 1000 ₽ · опасная бритва · уход ·&nbsp;</span>
+        <span class="marquee__chunk">стрижка 600 ₽ · борода · комплекс 1000 ₽ · опасная бритва · уход ·&nbsp;</span>
+        <span class="marquee__chunk">стрижка 600 ₽ · борода · комплекс 1000 ₽ · опасная бритва · уход ·&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="manifest" id="about" aria-labelledby="about-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">01</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="about-title">Сила в деталях</h2>
+      </div>
+      <p class="manifest__text" id="manifest-text">
+        Медведь — это цокольный этаж на Тухачевского, запах барберинга и мастер,
+        который сначала спросит, как ты живёшь с этой головой, и только потом возьмёт машинку.
+        Здесь не торгуются за <em>пять минут</em>. Один клиент — один час — один мастер.
+      </p>
+
+      <dl class="numbers__grid">
+        <div class="number" data-reveal>
+          <dt class="number__label">рейтинг на картах</dt>
+          <dd class="number__value number__value--frac">4.9</dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">оценок клиентов</dt>
+          <dd class="number__value"><span data-count="77">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">отзывов написано</dt>
+          <dd class="number__value"><span data-count="72">0</span></dd>
+        </div>
+        <div class="number" data-reveal>
+          <dt class="number__label">работаем каждый день</dt>
+          <dd class="number__value number__value--time">10–21</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="programs" id="services" aria-labelledby="services-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">02</span>
+        <h2 class="section-head__title" data-reveal data-split-chars>Услуги и цены</h2>
+        <p class="section-head__note">любая мужская стрижка — 600 ₽, без звёздочек и доплат</p>
+      </div>
+
+      <ul class="programs__grid">
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="44" r="7"/><circle cx="18" cy="20" r="7"/>
+              <path d="M23 26 L44 46 M23 38 L44 18"/>
+              <circle cx="47" cy="49" r="1.4"/><circle cx="47" cy="15" r="1.4"/>
+            </g>
+          </svg>
+          <span class="card__index">01</span>
+          <h3 class="card__title">Стрижка</h3>
+          <p class="card__text">Машинка, ножницы, бритва на виски. Моем и укладываем — выходишь готовым. Любая мужская — 600 ₽.</p>
+          <span class="card__meta">60 мин · от 600 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 26 Q32 20 50 26"/>
+              <path d="M16 32 Q32 27 48 32"/>
+              <path d="M18 38 Q32 34 46 38"/>
+              <path d="M22 44 Q32 41 42 44"/>
+            </g>
+          </svg>
+          <span class="card__index">02</span>
+          <h3 class="card__title">Борода</h3>
+          <p class="card__text">Форма опасной бритвой, горячее полотенце, масло на выход. Уходишь с идеально очерченной челюстью.</p>
+          <span class="card__meta">45 мин · 500 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 48 L48 12"/>
+              <path d="M18 54 L54 18"/>
+              <path d="M44 8 L56 20 L52 24 L40 12 Z"/>
+            </g>
+          </svg>
+          <span class="card__index">03</span>
+          <h3 class="card__title">Комплекс</h3>
+          <p class="card__text">Стрижка + борода одним визитом. Час у мастера, виски и хороший разговор — выгоднее на 100 ₽.</p>
+          <span class="card__meta">90 мин · 1000 ₽</span>
+        </li>
+        <li class="card" data-tilt data-reveal>
+          <svg class="card__art" viewBox="0 0 64 64" aria-hidden="true" data-bob>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10h20v16H22z M18 26h28v8H18z M32 34v12 M23 46h18 M20 52h24"/>
+            </g>
+          </svg>
+          <span class="card__index">04</span>
+          <h3 class="card__title">Уход</h3>
+          <p class="card__text">Горячее полотенце, тонизирование, укладка средствами барберинга. Финальный штрих к образу.</p>
+          <span class="card__meta">20 мин · от 300 ₽</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- МАСТЕРА: реальные фото команды. ЗАМЕНИТЬ: имена и специализации — уточнить у владельца -->
+    <section class="masters" id="masters" aria-labelledby="masters-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">03</span>
+        <h2 class="section-head__title" data-reveal data-split-chars>Мастера</h2>
+        <p class="section-head__note">каждому клиенту — индивидуальный подход</p>
+      </div>
+      <ul class="masters__grid">
+        <li class="master" data-reveal>
+          <div class="ph master__photo">
+            <img src="assets/master1.jpg" alt="Мастер барбершопа Медведь за работой" loading="lazy" data-photo>
+          </div>
+          <div class="master__info">
+            <h3 class="master__name">Артём</h3>
+            <p class="master__role">топ-барбер · фейды, бороды</p>
+          </div>
+        </li>
+        <li class="master" data-reveal>
+          <div class="ph master__photo">
+            <img src="assets/master2.jpg" alt="Владелец барбершопа Медведь" loading="lazy" data-photo>
+          </div>
+          <div class="master__info">
+            <h3 class="master__name">Александр</h3>
+            <p class="master__role">владелец · классика и стрижки «как у всех, только лучше»</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- РАБОТЫ: горизонтальная галерея на нативном scroll-snap — свайп вбок, ноль JS-зависимостей -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">04</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="works-title">Свежие работы</h2>
+        <p class="section-head__note">листай вбок — стрижки этой недели</p>
+      </div>
+      <div class="works__viewport" data-reveal>
+        <ul class="works__track" tabindex="0" aria-label="Галерея работ, листается свайпом вбок">
+          <li class="work work--photo">
+            <div class="ph work__photo">
+              <img src="assets/work1.jpg" alt="Мужская стрижка — работа мастера Медведя" loading="lazy" data-photo>
+            </div>
+            <span class="work__num">01</span>
+            <div class="work__label">
+              <h3 class="work__name">Фейд</h3>
+              <p class="work__meta">машинка + ножницы · 45 мин</p>
+            </div>
+          </li>
+          <li class="work work--photo">
+            <div class="ph work__photo">
+              <img src="assets/work2.jpg" alt="Мужская стрижка с укладкой — работа мастера Медведя" loading="lazy" data-photo>
+            </div>
+            <span class="work__num">02</span>
+            <div class="work__label">
+              <h3 class="work__name">Тяжёлый топ</h3>
+              <p class="work__meta">ножницы + укладка · 40 мин</p>
+            </div>
+          </li>
+          <li class="work" style="--w1:#2a2410; --w2:#151207;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M14 26 Q32 20 50 26 M16 32 Q32 27 48 32 M18 38 Q32 34 46 38 M22 44 Q32 41 42 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">03</span>
+            <div class="work__label">
+              <h3 class="work__name">Борода по форме</h3>
+              <p class="work__meta">опасная бритва · 30 мин</p>
+            </div>
+          </li>
+          <li class="work" style="--w1:#241f14; --w2:#12100a;">
+            <svg viewBox="0 0 64 64" aria-hidden="true" data-bob><path d="M12 44L44 12l7 7-32 32z M12 44l-5 11 11-5 M40 16l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="work__num">04</span>
+            <div class="work__label">
+              <h3 class="work__name">Опасная бритва</h3>
+              <p class="work__meta">полотенце + бритва · 60 мин</p>
+            </div>
+          </li>
+        </ul>
+        <div class="works__bar" aria-hidden="true"><span class="works__fill"></span></div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ: реальные цитаты из Яндекс.Карт и рекламных кампаний -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">05</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="reviews-title">Нам доверяют</h2>
+        <p class="section-head__note">реальные отзывы из Яндекс.Карт и рекламы Медведя</p>
+      </div>
+      <ul class="reviews__grid">
+        <li class="review" data-reveal>
+          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <blockquote class="review__text">Сервис 10/10. Мастер 100/10. Обстановка 10/10.</blockquote>
+          <cite class="review__author">— из рекламы Медведя</cite>
+        </li>
+        <li class="review" data-reveal>
+          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <blockquote class="review__text">Мастер внимательно выслушал пожелания и предложил несколько интересных вариантов стрижки. Рекомендую.</blockquote>
+          <cite class="review__author">— Яндекс.Карты</cite>
+        </li>
+        <li class="review" data-reveal>
+          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <blockquote class="review__text">Всё круто, хожу уже почти год в этот барбершоп.</blockquote>
+          <cite class="review__author">— Яндекс.Карты</cite>
+        </li>
+        <li class="review" data-reveal>
+          <p class="review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <blockquote class="review__text">Отличный барбершоп! Приятная атмосфера, профессиональные барберы.</blockquote>
+          <cite class="review__author">— Яндекс.Карты</cite>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ЗОЛОТАЯ ФОЛЬГА: scratch-off — счищаешь фольгу пальцем, забираешь скидку.
+         Уникальный интерактив кейса: тактильная механика «как когтем по фольге». -->
+    <section class="claw" id="claw" aria-labelledby="claw-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">06</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="claw-title">Секрет под фольгой</h2>
+        <p class="section-head__note">проведи пальцем, как когтем медведя</p>
+      </div>
+      <div class="blade__card" data-reveal>
+        <div class="blade__prize">
+          <p class="blade__kicker">−10% на первый визит</p>
+          <p class="blade__text">Под фольгой был код. Назови его мастеру — скидка уже ждёт.</p>
+          <p class="blade__code" aria-label="Промокод Медведь минус 10">МЕДВЕДЬ&middot;10</p>
+          <a class="btn btn--book" href="tel:+79283536212" data-magnetic>
+            <span>Записаться и назвать код</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <canvas class="blade__foil" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ: адрес, телефон, часы + карта Яндекса (lazy) -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="section-head" data-reveal>
+        <span class="section-head__num">07</span>
+        <h2 class="section-head__title" data-reveal data-split-chars id="contacts-title">Найти берлогу</h2>
+        <p class="section-head__note">цокольный этаж — ищи вывеску с медведем</p>
+      </div>
+      <div class="contacts__grid">
+        <div class="contacts__info" data-reveal>
+          <dl class="contacts__list">
+            <div class="contacts__row">
+              <dt>Адрес</dt>
+              <dd>Ставрополь,<br>ул. Тухачевского, 24/2</dd>
+            </div>
+            <div class="contacts__row">
+              <dt>Телефон</dt>
+              <dd><a href="tel:+79283536212">+7 928 353-62-12</a></dd>
+            </div>
+            <div class="contacts__row">
+              <dt>Часы</dt>
+              <dd>ежедневно<br>10:00–21:00</dd>
+            </div>
+            <div class="contacts__row">
+              <dt>Запись</dt>
+              <dd>онлайн и по телефону —<br>без ожидания в очереди</dd>
+            </div>
+          </dl>
+          <a class="link-plain" href="https://yandex.ru/maps/?text=%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%83%D1%85%D0%B0%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2024/2" target="_blank" rel="noopener">Построить маршрут →</a>
+        </div>
+        <div class="contacts__map" data-reveal>
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%83%D1%85%D0%B0%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2024/2&z=17"
+            title="Барбершоп Медведь на карте Ставрополя"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <h2 class="book__title" id="book-title" data-reveal data-split-chars>
+        <span data-split>Кресло ждёт.</span><br>
+        <span data-split>Медведь не кусается.</span>
+      </h2>
+      <p class="book__sub" data-reveal>Позвони или нажми — запишем на ближайшее окно. Без ожидания и лишних вопросов.</p>
+      <a class="btn btn--book btn--big" href="tel:+79283536212" data-magnetic data-reveal>
+        <span>Записаться онлайн</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="book__note" data-reveal>или позвони: +7 928 353-62-12 · ежедневно 10:00–21:00</p>
+    </section>
+
+    <footer class="footer" aria-label="Подвал сайта">
+      <div class="footer__row">
+        <p class="footer__brand">Медведь</p>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#about" data-anchor>О нас</a>
+          <a href="#services" data-anchor>Услуги</a>
+          <a href="#book" data-anchor>Запись</a>
+        </nav>
+        <div class="footer__social">
+          <a href="tel:+79283536212">Позвонить</a>
+          <a href="https://wa.me/79283536212" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://yandex.ru/maps/?text=%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%83%D1%85%D0%B0%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2024/2" target="_blank" rel="noopener">Маршрут</a>
+        </div>
+      </div>
+      <p class="footer__meta">Ставрополь · ул. Тухачевского, 24/2 · цокольный этаж</p>
+      <p class="footer__legal">© 2026 Барбершоп «Медведь». Твой стиль. Твои правила.</p>
+    </footer>
+
+  </main>
+
+  <button class="motion-toggle" id="motion-toggle" aria-pressed="true" title="Выключить анимации" aria-label="Включить или выключить анимации">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/utils.js?v=1"></script>
+  <script defer src="js/animations.js?v=1"></script>
+  <script defer src="js/interactions.js?v=1"></script>
+  <script defer src="js/main.js?v=1"></script>
+  <script defer src="js/extras.js?v=1"></script>
+
+  <script>
+    window.setTimeout(function () {
+      var pre = document.getElementById('preloader');
+      if (pre && !window.NOCTUA_READY) {
+        pre.classList.add('is-done');
+        document.body.classList.remove('is-locked');
+      }
+    }, 6000);
+  </script>
+</body>
+</html>
