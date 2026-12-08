@@ -6,9 +6,13 @@
 
 /* ---------- ≥ 640px: большие телефоны / маленькие планшеты ---------- */
 @media (min-width: 640px) {
-  .programs__grid { grid-template-columns: repeat(2, 1fr); }
-  .masters__grid { grid-template-columns: repeat(2, 1fr); }
-  .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+  .programs__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--ink-line);
+  }
+  .card { border: none; }
+  .masters__grid { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
 }
 
 /* ---------- ≥ 900px: планшет альбомный / ноутбук ---------- */
@@ -26,19 +30,22 @@
 
   .numbers__grid { grid-template-columns: repeat(4, 1fr); }
 
+  .reviews__grid { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .review:first-child { grid-column: 1 / -1; }
+
   .contacts__grid { grid-template-columns: 1fr 1.25fr; }
   .contacts__map iframe { height: clamp(320px, 34vw, 460px); }
 
   .footer__row {
     flex-direction: row; justify-content: space-between; align-items: flex-end;
   }
-  .footer__brand { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  .footer__brand { font-size: clamp(3rem, 8vw, 7rem); }
 }
 
 /* ---------- ≥ 1200px: десктоп — 4 карточки в ряд, воздух ---------- */
 @media (min-width: 1200px) {
   .programs__grid { grid-template-columns: repeat(4, 1fr); }
-  .manifest__text { max-width: 30ch; }
+  .manifest__text { max-width: 26ch; }
   .work { flex-basis: min(32vw, 380px); }
 }
 
