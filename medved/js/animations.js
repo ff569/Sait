@@ -173,11 +173,10 @@
     });
 
     gsap.set(chars, { yPercent: 110 });
-    gsap.set(['#hero-sub', '#hero-actions', '.hero__eyebrow', '.hero__hint'], { opacity: 0, y: 20 });
+    gsap.set(['#hero-sub', '#hero-actions', '.hero__hint'], { opacity: 0, y: 20 });
 
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
     tl.to(chars, { yPercent: 0, duration: 1.1, stagger: 0.035 }, 0)
-      .to('.hero__eyebrow', { opacity: 1, y: 0, duration: 0.7 }, 0.3)
       .to('#hero-sub', { opacity: 1, y: 0, duration: 0.8 }, 0.5)
       .to('#hero-actions', { opacity: 1, y: 0, duration: 0.8 }, 0.65)
       .to('.hero__hint', { opacity: 1, y: 0, duration: 0.8 }, 0.8);
