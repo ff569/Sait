@@ -5,9 +5,7 @@
    1. КОГОТЬ — scratch-off: палец счещает canvas-фольгу, под ней промокод.
    2. РАБОТЫ — горизонтальный scroll-snap + прогресс-бар прокрутки.
    3. ФОТО — graceful fallback: битый <img data-photo> → золотая заглушка .ph.
-   4. BOB — idle-дрейф декоративных SVG (урок MotionSites: детерминированный
-      сид-рандом, фазы 3.2–5.2s, чтобы ни две детали не двигались в ногу).
-   5. MEASURED-MOTION — измеренная кривая t→c (таблица + smoothstep) вместо
+   4. MEASURED-MOTION — измеренная кривая t→c (таблица + smoothstep) вместо
       безликого ease: медленный старт, рывок в середине, мягкая посадка.
 
    Правила движка соблюдены: каждый init в safe(), reducedMotion — из
@@ -55,25 +53,6 @@
       else if (done) done();
     };
     requestAnimationFrame(step);
-  };
-
-  /* ------------------------------------------------------------
-     4. BOB — idle-дрейф декора. Сид фиксированный: композиция
-     одинакова при каждой загрузке (детерминированный рандом).
-     ------------------------------------------------------------ */
-  const initBob = () => {
-    if (N.reducedMotion) return;
-    const els = Array.from(document.querySelectorAll('[data-bob]'));
-    if (!els.length) return;
-    let seed = 20261208;
-    const rnd = () => {
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-      return seed / 0x7fffffff;
-    };
-    els.forEach((el) => {
-      el.style.setProperty('--bob-dur', `${(3.2 + rnd() * 2).toFixed(2)}s`);
-      el.style.setProperty('--bob-delay', `${(-rnd() * 4).toFixed(2)}s`);
-    });
   };
 
   /* ------------------------------------------------------------
@@ -234,7 +213,6 @@
     safe('claw', initClaw);
     safe('works', initWorks);
     safe('photofallback', initPhotoFallback);
-    safe('bob', initBob);
   };
 
   if (document.readyState === 'loading') {

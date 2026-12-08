@@ -63,12 +63,6 @@
 }
 .hero__hint-line { animation: hint-drift 2.4s var(--ease-out) infinite; }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-.hero__pulse { animation: pulse 2.2s ease-in-out infinite, blink 2.2s ease-in-out infinite; }
-
 /* ---------- Доступность: полный покой по явному выбору пользователя ----------
    Кнопка-переключатель ставит html.motion-off и запоминает выбор в localStorage.
    Системную prefers-reduced-motion не используем: на многих Android она включена
@@ -87,18 +81,4 @@ html.motion-off.js [data-split-chars] .char,
 html.motion-off.js .manifest__text .word {
   opacity: 1 !important;
   transform: none !important;
-}
-
-/* ---------- Idle bob (урок MotionSites) ----------
-   Декор живёт даже без скролла: ±6px по вертикали и ±2° по повороту,
-   длительность 3.2–5.2s и отрицательная задержка задаётся из extras.js
-   сид-рандомом — ни две детали не двигаются в ногу.
-   Анимируем независимые свойства translate/rotate, чтобы не конфликтовать
-   с transform центрирования и hover-эффектами. */
-@keyframes bob {
-  from { translate: 0 -6px; rotate: -2deg; }
-  to   { translate: 0 6px;  rotate: 2deg; }
-}
-html.js:not(.motion-off) [data-bob] {
-  animation: bob var(--bob-dur, 4s) ease-in-out var(--bob-delay, 0s) infinite alternate;
 }
