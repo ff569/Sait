@@ -224,11 +224,11 @@
         const el = entry.target;
         el.classList.add('is-revealed');
         io.unobserve(el);
-        setTimeout(() => { el.style.transitionDelay = '0s'; }, 1400);
+        setTimeout(() => { el.style.transitionDelay = '0s'; }, 2200);
       });
     // threshold: 0 + без нижнего отступа — триггер в момент, когда блок ТОЛЬКО ЧТО
     // появился на экране. Анимация полностью отыгрывает на глазах при доскролле.
-    }, { threshold: 0, rootMargin: '0px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
 
     els.forEach((el) => io.observe(el));
   };
