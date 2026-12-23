@@ -45,6 +45,11 @@ barbershop55/
 - Радиус 0, hairlines, зерно (SVG feTurbulence data-URI, `.grain`).
 - Анимации: только `transform`/`opacity`, easing `cubic-bezier(.16,1,.3,1)`,
   reveal 1.1s + каскад 0.09s, `prefers-reduced-motion` гасит всё.
+- v2 «живые слои» (?v=2): плашки-чипы, дрейфующие у краёв hero (`.chip`, keyframes
+  float, скрыты ≤1024px); ДВЕ встречные бегущие строки (вторая — с ценами, акцентная,
+  `marquee-rev`); вход hero каскадом чистым CSS (`.anim-rise .anim-d2..d5`, без JS);
+  полоса прогресса чтения сверху (`.progress__bar`, обновляет scroll.js);
+  hover'ы: логотип-ножницы вращается, отзывы всплывают, номер работы краснеет.
 
 ## Карта
 

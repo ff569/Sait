@@ -4,6 +4,11 @@
 
 /* --- ≤1024px: услуги в 2 колонки, мастера в 2 --- */
 @media (max-width: 1024px) {
+  /* плашки на узких накладываются на текст — прячем */
+  .hero__chips {
+    display: none;
+  }
+
   .services {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -91,6 +96,15 @@
 
   .work {
     width: 82vw;
+  }
+
+  .marquee__chunk {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+  }
+
+  .marquee__row--alt .marquee__chunk {
+    font-size: 0.7rem;
   }
 
   .to-top {

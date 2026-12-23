@@ -59,6 +59,77 @@
   font-size: 0.82rem;
 }
 
+/* --- Полоса прогресса чтения --- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 75;
+  height: 2px;
+  pointer-events: none;
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+/* --- Вход hero каскадом (чистый CSS, без JS) --- */
+.anim-rise {
+  animation: rise 1.3s var(--ease) both;
+}
+
+.anim-d2 { animation-delay: 0.15s; }
+.anim-d3 { animation-delay: 0.3s; }
+.anim-d4 { animation-delay: 0.45s; }
+.anim-d5 { animation-delay: 0.6s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Плашки hero: медленно дрейфуют, разные ритмы --- */
+.hero__chips {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  padding: 0.6em 1.1em;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(17, 17, 16, 0.72);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.chip--1 { top: 24%; right: 7%; rotate: -4deg; animation: float 7s ease-in-out infinite alternate; }
+.chip--2 { top: 40%; right: 19%; rotate: 3deg; animation: float 8.5s ease-in-out 0.6s infinite alternate-reverse; }
+.chip--3 { bottom: 26%; right: 8%; rotate: -2deg; animation: float 9s ease-in-out 1.2s infinite alternate; }
+.chip--4 { bottom: 36%; right: 25%; rotate: 5deg; animation: float 7.8s ease-in-out 0.3s infinite alternate-reverse; }
+
+@keyframes float {
+  from { transform: translateY(-9px); }
+  to { transform: translateY(11px); }
+}
+
 /* --- Hero --- */
 .hero {
   position: relative;
@@ -141,13 +212,26 @@
   overflow: hidden;
   border-block: 1px solid var(--line-soft);
   background: var(--bg-2);
-  padding-block: 14px;
+}
+
+.marquee__row {
+  overflow: hidden;
+  padding-block: 13px;
+}
+
+.marquee__row--alt {
+  border-top: 1px solid var(--line-soft);
+  padding-block: 10px;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee__track--rev {
+  animation: marquee-rev 30s linear infinite;
 }
 
 .marquee__chunk {
@@ -156,8 +240,13 @@
   font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
   white-space: nowrap;
+}
+
+.marquee__row--alt .marquee__chunk {
+  font-size: 0.8rem;
+  color: rgba(224, 64, 64, 0.8);
 }
 
 @keyframes marquee {
@@ -166,6 +255,15 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 

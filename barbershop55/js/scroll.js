@@ -8,6 +8,7 @@
   var header = document.getElementById("header");
   var heroBg = document.getElementById("hero-bg");
   var toTop = document.getElementById("to-top");
+  var progressBar = document.getElementById("progress-bar");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ticking = false;
 
@@ -31,6 +32,12 @@
 
       if (toTop) {
         toTop.classList.toggle("is-visible", y > 600);
+      }
+
+      // Полоса прогресса чтения в самом верху страницы
+      if (progressBar) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
       }
 
       ticking = false;
