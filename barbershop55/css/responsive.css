@@ -1,0 +1,120 @@
+/* ============================================================
+   RESPONSIVE — 1024 / 768 / 560 / 375
+   ============================================================ */
+
+/* --- ≤1024px: услуги в 2 колонки, мастера в 2 --- */
+@media (max-width: 1024px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .masters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- ≤768px: бургер-меню на весь экран --- */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 60px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    background: rgba(11, 11, 11, 0.98);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease),
+      visibility 0.5s var(--ease);
+  }
+
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__link {
+    font-size: 1.5rem;
+    letter-spacing: 0.22em;
+  }
+
+  .nav__cta {
+    display: inline-flex;
+    margin-top: 10px;
+  }
+
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts__map {
+    order: -1;
+  }
+
+  .number__value--time {
+    font-size: clamp(1.15rem, 4.4vw, 1.6rem);
+  }
+}
+
+/* --- ≤560px: всё в одну колонку --- */
+@media (max-width: 560px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .numbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+
+  .work {
+    width: 82vw;
+  }
+
+  .to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* --- ≤375px: узкие экраны --- */
+@media (max-width: 375px) {
+  .masters {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 0.9em 1.4em;
+    font-size: 0.85rem;
+  }
+
+  .logo__text {
+    font-size: 0.92rem;
+  }
+
+  .work {
+    width: 86vw;
+  }
+}

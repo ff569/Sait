@@ -1,0 +1,372 @@
+/* ============================================================
+   SECTIONS — шапка, hero, marquee, about, services, masters,
+   works, reviews, contacts, footer
+   ============================================================ */
+
+/* --- Шапка --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  height: var(--header-h);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+
+.header.is-solid {
+  background: rgba(11, 11, 11, 0.92);
+  border-bottom-color: var(--line-soft);
+  backdrop-filter: blur(8px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-left: auto;
+}
+
+.nav__link {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--text);
+}
+
+.nav__cta {
+  display: none;
+}
+
+.header__cta {
+  padding: 0.75em 1.4em;
+  font-size: 0.82rem;
+}
+
+/* --- Hero --- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* Тёмный лофт: кирпичный ритм + виньетка. Без фото — плейсхолдер с зерном. */
+.hero__brick {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255, 255, 255, 0.025) 46px 47px),
+    repeating-linear-gradient(90deg, transparent 0 96px, rgba(255, 255, 255, 0.02) 96px 97px),
+    radial-gradient(120% 90% at 50% 20%, #1a1614 0%, #100e0d 55%, var(--bg) 100%);
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.2) 45%, rgba(11, 11, 11, 0.92) 100%);
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: 48px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 13vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.hero__sub {
+  max-width: 34ch;
+  font-size: clamp(1.02rem, 2vw, 1.25rem);
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.hero__meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+/* --- Marquee (бегущая строка) --- */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line-soft);
+  background: var(--bg-2);
+  padding-block: 14px;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee__chunk {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- 01 О НАС --- */
+.about {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.about__text {
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.75;
+}
+
+/* --- 02 УСЛУГИ --- */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--bg-2);
+  transition: transform 0.5s var(--ease);
+}
+
+.service:hover {
+  transform: translateY(-4px);
+}
+
+.service::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 0;
+  margin-top: 18px;
+  background: var(--accent);
+  transition: width 0.5s var(--ease);
+}
+
+.service:hover::after {
+  width: 100%;
+}
+
+.service__num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--faint);
+}
+
+.service__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.service__desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.service__price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  color: var(--accent);
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.service__price--tbd {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.services__note {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  max-width: 72ch;
+}
+
+/* --- 03 МАСТЕРА --- */
+.masters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* --- 04 РАБОТЫ --- */
+.works {
+  margin-top: 8px;
+}
+
+.works__track {
+  display: flex;
+  gap: 20px;
+  padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.works__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- 05 ОТЗЫВЫ --- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 40px;
+}
+
+/* --- 06 КОНТАКТЫ --- */
+.contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.contacts__list {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.contacts__addr {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.contacts__detail {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contacts__social {
+  margin-top: 22px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.contacts__map {
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+}
+
+.contacts__map iframe {
+  width: 100%;
+  height: clamp(300px, 42vw, 460px);
+  /* Приглушаем яркую карту под тёмную тему */
+  filter: grayscale(1) invert(0.9) hue-rotate(180deg) brightness(0.9);
+}
+
+/* --- Футер --- */
+.footer {
+  border-top: 1px solid var(--line-soft);
+  padding-block: 36px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+}
+
+.footer__line {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer__copy {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--faint);
+}

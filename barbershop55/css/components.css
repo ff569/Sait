@@ -1,0 +1,414 @@
+/* ============================================================
+   COMPONENTS — кнопки, логотип, бургер, прелоадер, тост,
+   счётчики, карточки, кнопка «наверх»
+   ============================================================ */
+
+/* --- Кнопки: радиус 0, инверсия на hover --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1em 1.8em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn--accent:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--ghost {
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.btn__icon {
+  flex: none;
+}
+
+/* --- Логотип --- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.logo__mark {
+  color: var(--accent);
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.logo__text em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* --- Бургер --- */
+.burger {
+  display: none;
+  position: relative;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.burger__line {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+
+.burger[aria-expanded="true"] .burger__line:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger__line:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* --- Прелоадер --- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.7s var(--ease), visibility 0.7s var(--ease);
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.preloader__logo {
+  color: var(--accent);
+  animation: pulse 2.2s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.preloader__bar {
+  width: 180px;
+  height: 2px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.preloader__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+
+.preloader__count {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--faint);
+}
+
+/* --- Тост --- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  padding: 12px 22px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --- Кнопка «наверх» --- */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  color: var(--text);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease),
+    visibility 0.4s var(--ease), border-color 0.3s var(--ease);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+/* --- Счётчики (01 О НАС) --- */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.number {
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--bg);
+}
+
+.number__label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 12px;
+}
+
+.number__value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.number__value--time {
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+/* --- Карточка мастера --- */
+.master {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  background: var(--bg);
+  transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
+}
+
+.master:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.master__ph {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 12px),
+    var(--bg-3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.master__ph span {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  color: var(--faint);
+}
+
+.master__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin: 18px 18px 2px;
+}
+
+.master__role {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 18px;
+}
+
+.master__quote {
+  font-size: 0.92rem;
+  margin: 12px 18px 20px;
+}
+
+.master__btn {
+  margin: auto 18px 20px;
+  align-self: flex-start;
+  padding: 0.8em 1.4em;
+  font-size: 0.82rem;
+}
+
+/* --- Карточка работы --- */
+.work {
+  flex: none;
+  width: min(78vw, 420px);
+  scroll-snap-align: start;
+}
+
+.work__ph {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px),
+    var(--bg-3);
+  border: 1px solid var(--line-soft);
+}
+
+.work__ph-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--faint);
+}
+
+.work__caption {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+
+/* Финальная карточка-приглашение */
+.work--cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--accent);
+  background: var(--accent-dim);
+}
+
+.work__cta-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* --- Прогресс галереи --- */
+.works__progress {
+  height: 2px;
+  background: var(--line-soft);
+  margin-top: 28px;
+}
+
+.works__bar {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+.works__hint {
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+
+/* --- Карточка отзыва --- */
+.review {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.review__stars {
+  color: var(--accent);
+  letter-spacing: 0.35em;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.review__quote {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.review__meta {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
